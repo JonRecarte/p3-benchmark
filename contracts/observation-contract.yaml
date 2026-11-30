@@ -1,0 +1,197 @@
+contract_version: "p3-observation-contract/0.1"
+xk_format_version: "p3-xk/0.1"
+
+# Este contrato describe la salida de colector/collect_xk.py.
+# No contiene datos observados ni decisiones del orquestador.
+
+top_level:
+  required_fields:
+    - format_version
+    - xk_id
+    - observed_at
+    - observation_window
+    - collector
+    - prometheus
+    - topology
+    - additional_sources
+    - excluded_from_xk
+  optional_fields:
+    - storage
+
+observation_window:
+  required_fields:
+    - started_at
+    - finished_at
+    - evaluation_time_range
+
+prometheus:
+  snapshot_format_version: "p1-observation-snapshot/3"
+  required_fields:
+    - format_version
+    - snapshot_id
+    - collector
+    - collection
+    - definitions
+    - interpretation_notes
+    - status_counts
+    - observations
+    - derived_metrics
+
+observation:
+  required_fields:
+    - metric
+    - scope
+    - cluster_id
+    - workload_id
+    - template
+    - source
+    - p0_type
+    - unit
+    - collection
+    - required
+    - query
+    - status
+    - value
+    - raw_value
+    - no_data_reason
+    - error
+    - query_started_at
+    - query_finished_at
+    - query_duration_ms
+    - evaluation_time
+    - series_count
+    - series
+    - series_truncated
+  allowed_statuses:
+    - OK
+    - NO_DATA
+    - NON_FINITE
+    - ERROR
+    - NOT_QUERIED
+  scopes:
+    - global
+    - cluster
+    - workload
+  value_rule:
+    OK: required
+    NO_DATA: "null"
+    NON_FINITE: "null"
+    ERROR: "null"
+    NOT_QUERIED: "null"
+  # series_count solo es un recuento cuando Prometheus devolvio un resultado interpretable.
+  # Sin consulta no hay recuento; un ERROR puede ocurrir antes o despues de recibir series.
+  series_count_rule:
+    OK: required
+    NO_DATA: required
+    NON_FINITE: required
+    ERROR: optional
+    NOT_QUERIED: "null"
+
+derived_metric:
+  required_fields:
+    - name
+    - status
+    - value
+    - unit
+  # Solo derivadas de medidas, con nombre <workload>_<plantilla>. Las vistas propias de un
+  # mecanismo (mechanism_specific_views) y las derivadas de los guards no entran en X_k.
+  allowed_templates:
+    - request_loss_rate
+    - request_loss_per_min
+  # NOT_COMPUTABLE: falta alguna entrada medida y la derivada no se calcula. Es el estado que ya
+  # emiten p1-observation-snapshot/3 y este colector; nunca se sustituye la entrada por 0.
+  allowed_statuses:
+    - OK
+    - NO_DATA
+    - NON_FINITE
+    - ERROR
+    - NOT_QUERIED
+    - NOT_COMPUTABLE
+  value_rule:
+    OK: required
+    NO_DATA: "null"
+    NON_FINITE: "null"
+    ERROR: "null"
+    NOT_QUERIED: "null"
+    NOT_COMPUTABLE: "null"
+
+topology:
+  required_fields:
+    - status
+    - current_placements
+  allowed_statuses:
+    - OK
+    - PARTIAL
+    - NO_DATA
+  placement_required_fields:
+    - status
+    - cluster_id
+    - evidence_metric
+    - evaluation_time
+  placement_allowed_statuses:
+    - OK
+    - NO_DATA
+    - NON_FINITE
+    - ERROR
+    - NOT_QUERIED
+
+additional_sources:
+  required:
+    - action_history
+    - previous_placements
+    - live_configuration
+    - direct_http_probes
+    - dns_checks
+    - direct_connectivity
+  allowed_statuses:
+    - OK
+    - PARTIAL
+    - NO_DATA
+    - ERROR
+    - NOT_COLLECTED
+  required_fields:
+    - status
+    - items
+
+excluded_from_xk:
+  required_values:
+    - activated_rules_and_rule_decisions
+    - arbitration_internal_state
+    - guardrail_internal_state
+    - effective_hysteresis_cooldowns_locks_and_authorizations
+
+# Vistas que P0 calcula como derivadas pero que NO forman parte de X_k. Las calcula el adaptador
+# del orquestador de reglas a partir de X_k y de su configuracion declarativa. Codifican la
+# preferencia de ubicacion del baseline (placement.tiers: edge -> fog -> cloud), y darselas a otros
+# mecanismos les filtraria parte de esa politica. La ubicacion medida, topology.current_placements,
+# si pertenece a X_k.
+mechanism_specific_views:
+  rules_p1:
+    computed_by: "adaptador del orquestador de reglas"
+    inputs:
+      - "X_k"
+      - "configuracion declarativa del orquestador de reglas (clusters habilitados y placement.tiers)"
+    name_pattern: "<workload>_<prefix>_<field>"
+    prefixes:
+      current_cluster: "metricas del cluster donde esta ubicado el workload"
+      candidate: "metricas del siguiente nivel de placement.tiers (next_tier)"
+    fields:
+      - cluster
+      - cpu_percent
+      - memory_available_mb
+      - disk_usage_percent
+      - node_ready
+      - power_watts
+    source_reference: "p0-controller-auto/derived_metrics.py (f82abb9): calculate_placement_context"
+
+semantic_rules:
+  - "Una observacion con status OK debe tener value no nulo."
+  - "Una observacion con cualquier otro status debe tener value nulo."
+  - "series_count es un entero no negativo si hubo resultado interpretable y nulo si no se consulto."
+  - "Una derivada con alguna entrada sin dato es NOT_COMPUTABLE con value nulo."
+  - "X_k solo contiene derivadas de derived_metric.allowed_templates; las vistas de mechanism_specific_views no."
+  - "status_counts debe coincidir con las observaciones incluidas."
+  - "Una ubicacion con status OK debe identificar cluster_id."
+  - "topology.status es OK si todas las ubicaciones son OK, NO_DATA si ninguna lo es y PARTIAL en otro caso."
+  - "Las fuentes aun no implementadas deben usar NOT_COLLECTED, nunca un valor sano inventado."
+  - "X_k no contiene reglas activadas, decisiones de reglas ni estado interno del arbitraje."

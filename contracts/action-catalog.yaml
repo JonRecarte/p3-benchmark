@@ -1,0 +1,166 @@
+catalog_version: "p3-action-catalog/0.1"
+
+provenance:
+  plan_reference: "PLAN_P3_BENCHMARK_ORQUESTACION_INTELIGENTE.md, seccion 8.1"
+  p1_reference: "p1-controller-hybrid/decision.schema.json"
+
+semantics:
+  entries_are: candidate_proposals
+  proposal_is_authorization: false
+  proposal_is_execution: false
+  initial_execution_enabled: false
+  target_reference: "El workload debe existir en X_k y en la especificacion declarativa aplicable."
+  cluster_reference: "El cluster debe existir en la topologia declarativa aplicable."
+
+unmapped_recommendations:
+  preserve_original: true
+  execution_supported: false
+  description: "Una recomendacion que no pueda mapearse no se convierte en una accion del catalogo."
+
+actions:
+  NO_ACTION:
+    kind: non_actuating
+    description: "Mantener el estado actual porque existe evidencia suficiente para no intervenir."
+    target:
+      required: false
+      type: workload
+    parameters:
+      additional_properties: false
+      required: []
+      properties: {}
+    requires_arbitration: false
+
+  WAIT_NATIVE:
+    kind: non_actuating
+    description: "Esperar de forma justificada una recuperacion nativa antes de proponer actuacion."
+    target:
+      required: false
+      type: workload
+    parameters:
+      additional_properties: false
+      required: []
+      properties: {}
+    requires_arbitration: false
+
+  REQUEST_OBSERVATION:
+    kind: non_actuating
+    description: "Solicitar observaciones adicionales concretas; la solicitud se expresa fuera de parameters."
+    target:
+      required: false
+      type: workload
+    parameters:
+      additional_properties: false
+      required: []
+      properties: {}
+    requires_arbitration: false
+
+  ABSTAIN:
+    kind: non_actuating
+    description: "Reconocer que la evidencia o el criterio disponibles no permiten proponer una actuacion."
+    target:
+      required: false
+      type: workload
+    parameters:
+      additional_properties: false
+      required: []
+      properties: {}
+    requires_arbitration: false
+
+  ALERT_ONLY:
+    kind: non_actuating
+    description: "Escalar a revision humana sin modificar el sistema."
+    target:
+      required: false
+      type: workload
+    parameters:
+      additional_properties: false
+      required: []
+      properties: {}
+    requires_arbitration: false
+
+  RESTART_WORKLOAD:
+    kind: actuation
+    description: "Proponer el reinicio controlado de un workload."
+    target:
+      required: true
+      type: workload
+    parameters:
+      additional_properties: false
+      required: []
+      properties: {}
+    requires_arbitration: true
+
+  SET_POD_LIMITS:
+    kind: actuation
+    description: "Proponer los limites objetivo definidos en la configuracion comun; el mecanismo no elige valores arbitrarios."
+    target:
+      required: true
+      type: workload
+    parameters:
+      additional_properties: false
+      required: []
+      properties: {}
+    requires_arbitration: true
+
+  SCALE_REPLICAS:
+    kind: actuation
+    description: "Proponer aumentar el numero de replicas del workload."
+    target:
+      required: true
+      type: workload
+    parameters:
+      additional_properties: false
+      required:
+        - increment
+      properties:
+        increment:
+          type: integer
+          minimum: 1
+          description: "Numero de replicas que se propone anadir."
+    requires_arbitration: true
+
+  MOVE_WORKLOAD:
+    kind: actuation
+    description: "Proponer mover el workload a otro cluster conocido."
+    target:
+      required: true
+      type: workload
+    parameters:
+      additional_properties: false
+      required:
+        - destination_cluster
+      properties:
+        destination_cluster:
+          type: string
+          min_length: 1
+          reference: declarative_topology.cluster_id
+    requires_arbitration: true
+
+  ROLLBACK_PLACEMENT:
+    kind: actuation
+    description: "Proponer devolver el workload a una ubicacion anterior acreditada."
+    target:
+      required: true
+      type: workload
+    parameters:
+      additional_properties: false
+      required:
+        - destination_cluster
+      properties:
+        destination_cluster:
+          type: string
+          min_length: 1
+          reference: previous_placements.cluster_id
+    requires_arbitration: true
+
+  ISOLATE_WORKLOAD:
+    kind: actuation
+    description: "Proponer aplicar la politica comun de aislamiento al workload."
+    target:
+      required: true
+      type: workload
+    parameters:
+      additional_properties: false
+      required: []
+      properties: {}
+    requires_arbitration: true

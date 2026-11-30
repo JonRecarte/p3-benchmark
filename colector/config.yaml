@@ -1,0 +1,41 @@
+version: "p3-colector-xk-config/0.1"
+
+# Procedencia: adaptado de
+# p1-controller-hybrid/colector/config.yaml (p1-colector-config/1).
+
+# Prometheus de management. --prometheus-url o la variable P3_PROMETHEUS_URL lo sustituyen.
+# Los tiempos y el paralelismo son los del orquestador P0.
+prometheus:
+  url: http://192.168.0.65:9090
+  timeout_seconds: 5
+  parallel_queries: 8
+  precheck_timeout_seconds: 2   # 0 desactiva el pre-check vector(1)
+
+# Clusters y workloads cuyas metricas se consultan. Solo estan los campos que usan las
+# plantillas de metrics.yaml ({{ cluster.* }} y {{ workload.* }}) y la seleccion (enabled).
+clusters:
+  edge:
+    enabled: true
+    prometheus_cluster_label: edge
+  fog:
+    enabled: true
+    prometheus_cluster_label: fog
+  cloud:
+    enabled: true
+    prometheus_cluster_label: cloud
+
+workloads:
+  client:
+    enabled: true
+    name: http-workload-client
+    deployment: http-workload-client
+    namespace: p0-app
+    container_name: http-workload-client
+    cloudprober_probe: http_workload_client_edge_health
+  target:
+    enabled: true
+    name: http-workload-target
+    deployment: http-workload-target
+    namespace: p0-app
+    container_name: http-workload-target
+    cloudprober_probe: http_workload_target_fog_health

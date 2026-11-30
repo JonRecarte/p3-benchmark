@@ -1,0 +1,221 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "p3-decision-request.schema.json",
+  "title": "P3 DecisionRequest v0.1",
+  "description": "Solicitud comun entregada a un mecanismo de decision. No concede autorizacion ni permite ejecutar acciones.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format_version",
+    "request_id",
+    "experiment_id",
+    "run_id",
+    "decision_id",
+    "created_at",
+    "observation",
+    "action_catalog",
+    "declarative_context",
+    "allowed_context",
+    "experimental_constraints"
+  ],
+  "properties": {
+    "format_version": {
+      "const": "p3-decision-request/0.1"
+    },
+    "request_id": {
+      "$ref": "#/$defs/nonEmptyId"
+    },
+    "experiment_id": {
+      "$ref": "#/$defs/nonEmptyId"
+    },
+    "run_id": {
+      "$ref": "#/$defs/nonEmptyId"
+    },
+    "decision_id": {
+      "$ref": "#/$defs/nonEmptyId"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "xk_id",
+        "format_version",
+        "observed_at",
+        "window",
+        "artifact",
+        "contract"
+      ],
+      "properties": {
+        "xk_id": {
+          "type": "string",
+          "pattern": "^xk:.+"
+        },
+        "format_version": {
+          "const": "p3-xk/0.1"
+        },
+        "observed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "window": {
+          "$ref": "#/$defs/observationWindow"
+        },
+        "artifact": {
+          "$ref": "#/$defs/artifactReference"
+        },
+        "contract": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/versionedArtifactReference"
+            },
+            {
+              "properties": {
+                "version": {
+                  "const": "p3-observation-contract/0.1"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "action_catalog": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/versionedArtifactReference"
+        },
+        {
+          "properties": {
+            "version": {
+              "const": "p3-action-catalog/0.1"
+            }
+          }
+        }
+      ]
+    },
+    "declarative_context": {
+      "type": "array",
+      "description": "Especificaciones estables aplicables. Una lista vacia declara que no se proporciona ninguna.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["context_id", "version", "artifact"],
+        "properties": {
+          "context_id": {
+            "$ref": "#/$defs/nonEmptyId"
+          },
+          "version": {
+            "$ref": "#/$defs/nonEmptyId"
+          },
+          "artifact": {
+            "$ref": "#/$defs/artifactReference"
+          }
+        }
+      }
+    },
+    "allowed_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["history_scope", "external_observation_queries_allowed"],
+      "properties": {
+        "history_scope": {
+          "const": "xk_embedded_only",
+          "description": "El mecanismo solo puede usar el historial incluido en el X_k referenciado."
+        },
+        "external_observation_queries_allowed": {
+          "type": "boolean",
+          "description": "Indica si el mecanismo puede consultar observaciones externas a X_k; false en evaluacion controlada."
+        }
+      }
+    },
+    "experimental_constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "cluster_read_allowed",
+        "cluster_write_allowed",
+        "execution_allowed"
+      ],
+      "properties": {
+        "mode": {
+          "enum": ["read_only", "shadow"]
+        },
+        "cluster_read_allowed": {
+          "type": "boolean"
+        },
+        "cluster_write_allowed": {
+          "const": false
+        },
+        "execution_allowed": {
+          "const": false
+        }
+      }
+    }
+  },
+  "$defs": {
+    "nonEmptyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "relativePath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?![A-Za-z]:)(?![/\\\\])(?!.*\\.\\.).+",
+      "description": "Ruta relativa al paquete de ejecucion; no se admiten rutas absolutas ni segmentos de ascenso."
+    },
+    "artifactReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "media_type"],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/relativePath"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "media_type": {
+          "enum": ["application/json", "application/yaml"]
+        }
+      }
+    },
+    "versionedArtifactReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "artifact"],
+      "properties": {
+        "version": {
+          "$ref": "#/$defs/nonEmptyId"
+        },
+        "artifact": {
+          "$ref": "#/$defs/artifactReference"
+        }
+      }
+    },
+    "observationWindow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["started_at", "finished_at"],
+      "properties": {
+        "started_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "finished_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    }
+  }
+}

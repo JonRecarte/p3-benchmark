@@ -1,0 +1,4485 @@
+{
+  "format_version": "p3-xk/0.1",
+  "xk_id": "xk:89cc58c3-70e7-49ca-829d-b569181477fd",
+  "observed_at": "2026-11-17T16:44:56.712+00:00",
+  "observation_window": {
+    "started_at": "2026-11-17T16:44:55.680+00:00",
+    "finished_at": "2026-11-17T16:44:56.712+00:00",
+    "evaluation_time_range": {
+      "earliest": "2026-11-17T16:44:55.754+00:00",
+      "latest": "2026-11-17T16:44:56.665+00:00",
+      "spread_seconds": 0.911
+    }
+  },
+  "collector": {
+    "version": "p3-xk-collector/0.1.0",
+    "python": "3.14.5",
+    "source_component": {
+      "path": "p1-controller-hybrid/colector/collect_observations.py",
+      "version": "p1-observation-collector/0.1.0"
+    }
+  },
+  "prometheus": {
+    "format_version": "p1-observation-snapshot/3",
+    "snapshot_id": "89cc58c3-70e7-49ca-829d-b569181477fd",
+    "collector": {
+      "version": "p1-observation-collector/0.1.0",
+      "python": "3.14.5",
+      "host_utc_offset": "+01:00"
+    },
+    "collection": {
+      "mode": "once",
+      "run_id": null,
+      "sequence": 1,
+      "period_seconds": null,
+      "started_at": "2026-11-17T16:44:55.680+00:00",
+      "finished_at": "2026-11-17T16:44:56.712+00:00",
+      "collection_duration_seconds": 1.032,
+      "prometheus_url": "http://192.168.0.65:9090",
+      "query_timeout_seconds": 5.0,
+      "parallel_queries": 8,
+      "evaluation_time_pinned": false,
+      "precheck": {
+        "enabled": true,
+        "query": "vector(1)",
+        "timeout_seconds": 2.0,
+        "started_at": "2026-11-17T16:44:55.680+00:00",
+        "reachable": true,
+        "error": null,
+        "evaluation_time": "2026-11-17T16:44:55.729+00:00",
+        "finished_at": "2026-11-17T16:44:55.716+00:00"
+      },
+      "evaluation_time_range": {
+        "earliest": "2026-11-17T16:44:55.754+00:00",
+        "latest": "2026-11-17T16:44:56.665+00:00",
+        "spread_seconds": 0.911
+      }
+    },
+    "definitions": {
+      "origin": "metrics.yaml y las funciones de prometheus_data.py proceden de p0-controller-auto (commit f82abb9); config.yaml es del colector",
+      "config_declared_version": "p3-colector-xk-config/0.1",
+      "p0_functions_used": [
+        "prometheus_data.expand_metrics_catalog",
+        "prometheus_data.get_enabled_clusters",
+        "prometheus_data.get_enabled_workloads"
+      ],
+      "catalog": {
+        "declared_version": "p0-f6-metrics-generic-clusters-v2-a04-swap",
+        "global_metrics": 4,
+        "cluster_metric_templates": 26,
+        "workload_metric_templates": 26,
+        "derived_metric_templates": 2,
+        "enabled_clusters": [
+          "cloud",
+          "edge",
+          "fog"
+        ],
+        "enabled_workloads": [
+          "client",
+          "target"
+        ],
+        "expanded_entries": 134,
+        "prometheus_queries": 133
+      }
+    },
+    "interpretation_notes": [
+      "Cada observacion procede de una consulta instantanea independiente. evaluation_time es el instante de evaluacion de Prometheus, no el del scrape: las metricas no son medidas simultaneas (ver collection.evaluation_time_range).",
+      "Solo status=OK lleva un valor medido. NO_DATA, NON_FINITE, ERROR y NOT_QUERIED tienen value=null.",
+      "Los default_if_missing del catalogo no se aplican: una metrica sin dato no recibe un valor por defecto.",
+      "percent_0_100 esta en escala 0-100. fraction_of_limit es uso/limite (1.0 = en el limite) y puede superar 1.",
+      "Con varias series, value toma la primera devuelta, como P0; Prometheus no garantiza su orden. Ver series_count y series.",
+      "La observacion de Prometheus no contiene etiquetas de averia, t_inject, outcomes, historial de acciones, decisiones ni autorizaciones."
+    ],
+    "status_counts": {
+      "OK": 131,
+      "NO_DATA": 2
+    },
+    "observations": [
+      {
+        "metric": "cloudprober_up",
+        "scope": "global",
+        "cluster_id": null,
+        "workload_id": null,
+        "template": null,
+        "source": "prometheus",
+        "p0_type": "boolean",
+        "unit": "boolean_0_1",
+        "collection": "promql_scalar",
+        "required": true,
+        "query": "max(up{job=\"cloudprober\", namespace=\"p0-measurement\"})\n",
+        "status": "OK",
+        "value": 1.0,
+        "raw_value": "1",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:55.717+00:00",
+        "query_finished_at": "2026-11-17T16:44:55.787+00:00",
+        "query_duration_ms": 69.3,
+        "evaluation_time": "2026-11-17T16:44:55.759+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "1"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "energy_metrics_available",
+        "scope": "global",
+        "cluster_id": null,
+        "workload_id": null,
+        "template": null,
+        "source": "kepler",
+        "p0_type": "boolean",
+        "unit": "boolean_0_1",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "count(up{job=\"p0-kepler\"} == 1) == bool 4\n",
+        "status": "OK",
+        "value": 1.0,
+        "raw_value": "1",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:55.719+00:00",
+        "query_finished_at": "2026-11-17T16:44:55.781+00:00",
+        "query_duration_ms": 61.6,
+        "evaluation_time": "2026-11-17T16:44:55.754+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "1"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "karmada_control_plane_ready",
+        "scope": "global",
+        "cluster_id": null,
+        "workload_id": null,
+        "template": null,
+        "source": "kube-state-metrics",
+        "p0_type": "boolean",
+        "unit": "boolean_0_1",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "min(\n  max by(pod) (\n    kube_pod_status_ready{\n      namespace=\"karmada-system\",\n      condition=\"true\",\n      pod=~\"etcd.*|karmada-apiserver.*|karmada-aggregated-apiserver.*|karmada-controller-manager.*|karmada-scheduler.*|karmada-webhook.*|kube-controller-manager.*\"\n    }\n  )\n)\n",
+        "status": "OK",
+        "value": 1.0,
+        "raw_value": "1",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:55.720+00:00",
+        "query_finished_at": "2026-11-17T16:44:55.808+00:00",
+        "query_duration_ms": 88.0,
+        "evaluation_time": "2026-11-17T16:44:55.822+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "1"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "edge_node_ready",
+        "scope": "cluster",
+        "cluster_id": "edge",
+        "workload_id": null,
+        "template": "node_ready",
+        "source": "kube-state-metrics",
+        "p0_type": "boolean",
+        "unit": "boolean_0_1",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "min(\n  kube_node_status_condition{\n    job=\"p0-remote-kube-state-metrics\",\n    cluster=\"edge\",\n    condition=\"Ready\",\n    status=\"true\"\n  }\n)\n",
+        "status": "OK",
+        "value": 1.0,
+        "raw_value": "1",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:55.721+00:00",
+        "query_finished_at": "2026-11-17T16:44:55.795+00:00",
+        "query_duration_ms": 74.6,
+        "evaluation_time": "2026-11-17T16:44:55.808+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "1"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "edge_submariner_control_plane_ready",
+        "scope": "cluster",
+        "cluster_id": "edge",
+        "workload_id": null,
+        "template": "submariner_control_plane_ready",
+        "source": "kube-state-metrics",
+        "p0_type": "boolean",
+        "unit": "boolean_0_1",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "min(\n  max by(pod) (\n    kube_pod_status_ready{\n      namespace=\"submariner-operator\",\n      condition=\"true\",\n      cluster=\"edge\",\n      pod=~\"submariner-(gateway|routeagent|lighthouse-agent|lighthouse-coredns|operator|metrics-proxy).*\"\n    }\n  )\n)\n",
+        "status": "OK",
+        "value": 1.0,
+        "raw_value": "1",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:55.722+00:00",
+        "query_finished_at": "2026-11-17T16:44:55.814+00:00",
+        "query_duration_ms": 92.2,
+        "evaluation_time": "2026-11-17T16:44:55.827+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "1"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "edge_submariner_gateway_ready",
+        "scope": "cluster",
+        "cluster_id": "edge",
+        "workload_id": null,
+        "template": "submariner_gateway_ready",
+        "source": "kube-state-metrics",
+        "p0_type": "boolean",
+        "unit": "boolean_0_1",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "max(\n  kube_pod_status_ready{\n    namespace=\"submariner-operator\",\n    condition=\"true\",\n    cluster=\"edge\",\n    pod=~\"submariner-gateway.*\"\n  }\n)\n",
+        "status": "OK",
+        "value": 1.0,
+        "raw_value": "1",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:55.723+00:00",
+        "query_finished_at": "2026-11-17T16:44:55.837+00:00",
+        "query_duration_ms": 114.0,
+        "evaluation_time": "2026-11-17T16:44:55.851+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "1"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "edge_submariner_routeagent_ready",
+        "scope": "cluster",
+        "cluster_id": "edge",
+        "workload_id": null,
+        "template": "submariner_routeagent_ready",
+        "source": "kube-state-metrics",
+        "p0_type": "boolean",
+        "unit": "boolean_0_1",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "max(\n  kube_pod_status_ready{\n    namespace=\"submariner-operator\",\n    condition=\"true\",\n    cluster=\"edge\",\n    pod=~\"submariner-routeagent.*\"\n  }\n)\n",
+        "status": "OK",
+        "value": 1.0,
+        "raw_value": "1",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:55.724+00:00",
+        "query_finished_at": "2026-11-17T16:44:55.827+00:00",
+        "query_duration_ms": 102.8,
+        "evaluation_time": "2026-11-17T16:44:55.786+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "1"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "edge_lighthouse_agent_ready",
+        "scope": "cluster",
+        "cluster_id": "edge",
+        "workload_id": null,
+        "template": "lighthouse_agent_ready",
+        "source": "kube-state-metrics",
+        "p0_type": "boolean",
+        "unit": "boolean_0_1",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "max(\n  kube_pod_status_ready{\n    namespace=\"submariner-operator\",\n    condition=\"true\",\n    cluster=\"edge\",\n    pod=~\"submariner-lighthouse-agent.*\"\n  }\n)\n",
+        "status": "OK",
+        "value": 1.0,
+        "raw_value": "1",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:55.725+00:00",
+        "query_finished_at": "2026-11-17T16:44:55.823+00:00",
+        "query_duration_ms": 97.8,
+        "evaluation_time": "2026-11-17T16:44:55.835+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "1"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "edge_lighthouse_coredns_ready",
+        "scope": "cluster",
+        "cluster_id": "edge",
+        "workload_id": null,
+        "template": "lighthouse_coredns_ready",
+        "source": "kube-state-metrics",
+        "p0_type": "boolean",
+        "unit": "boolean_0_1",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "max(\n  kube_pod_status_ready{\n    namespace=\"submariner-operator\",\n    condition=\"true\",\n    cluster=\"edge\",\n    pod=~\"submariner-lighthouse-coredns.*\"\n  }\n)\n",
+        "status": "OK",
+        "value": 1.0,
+        "raw_value": "1",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:55.781+00:00",
+        "query_finished_at": "2026-11-17T16:44:55.840+00:00",
+        "query_duration_ms": 59.6,
+        "evaluation_time": "2026-11-17T16:44:55.856+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "1"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "edge_kepler_up",
+        "scope": "cluster",
+        "cluster_id": "edge",
+        "workload_id": null,
+        "template": "kepler_up",
+        "source": "kepler",
+        "p0_type": "boolean",
+        "unit": "boolean_0_1",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "max(up{\n  job=\"p0-kepler\",\n  cluster=\"edge\"\n})\n",
+        "status": "OK",
+        "value": 1.0,
+        "raw_value": "1",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:55.787+00:00",
+        "query_finished_at": "2026-11-17T16:44:55.842+00:00",
+        "query_duration_ms": 55.3,
+        "evaluation_time": "2026-11-17T16:44:55.859+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "1"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "edge_node_exporter_up",
+        "scope": "cluster",
+        "cluster_id": "edge",
+        "workload_id": null,
+        "template": "node_exporter_up",
+        "source": "node-exporter",
+        "p0_type": "boolean",
+        "unit": "boolean_0_1",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "max(up{\n  job=\"p0-remote-node-exporter\",\n  cluster=\"edge\"\n})\n",
+        "status": "OK",
+        "value": 1.0,
+        "raw_value": "1",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:55.796+00:00",
+        "query_finished_at": "2026-11-17T16:44:55.851+00:00",
+        "query_duration_ms": 55.9,
+        "evaluation_time": "2026-11-17T16:44:55.862+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "1"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "edge_kube_state_metrics_up",
+        "scope": "cluster",
+        "cluster_id": "edge",
+        "workload_id": null,
+        "template": "kube_state_metrics_up",
+        "source": "kube-state-metrics",
+        "p0_type": "boolean",
+        "unit": "boolean_0_1",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "max(up{\n  job=\"p0-remote-kube-state-metrics\",\n  cluster=\"edge\"\n})\n",
+        "status": "OK",
+        "value": 1.0,
+        "raw_value": "1",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:55.808+00:00",
+        "query_finished_at": "2026-11-17T16:44:55.854+00:00",
+        "query_duration_ms": 45.2,
+        "evaluation_time": "2026-11-17T16:44:55.870+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "1"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "edge_kubelet_cadvisor_up",
+        "scope": "cluster",
+        "cluster_id": "edge",
+        "workload_id": null,
+        "template": "kubelet_cadvisor_up",
+        "source": "kubelet-cadvisor",
+        "p0_type": "boolean",
+        "unit": "boolean_0_1",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "max(up{\n  job=\"p0-remote-kubelet-cadvisor\",\n  cluster=\"edge\"\n})\n",
+        "status": "OK",
+        "value": 1.0,
+        "raw_value": "1",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:55.814+00:00",
+        "query_finished_at": "2026-11-17T16:44:55.865+00:00",
+        "query_duration_ms": 50.1,
+        "evaluation_time": "2026-11-17T16:44:55.879+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "1"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "edge_cpu_percent",
+        "scope": "cluster",
+        "cluster_id": "edge",
+        "workload_id": null,
+        "template": "cpu_percent",
+        "source": "node-exporter",
+        "p0_type": "percent",
+        "unit": "percent_0_100",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "100 *\nsum by(cluster) (\n  rate(node_cpu_seconds_total{\n    job=\"p0-remote-node-exporter\",\n    cluster=\"edge\",\n    mode!~\"idle|iowait\"\n  }[1m])\n)\n/\ncount by(cluster) (\n  node_cpu_seconds_total{\n    job=\"p0-remote-node-exporter\",\n    cluster=\"edge\",\n    mode=\"idle\"\n  }\n)\n",
+        "status": "OK",
+        "value": 13.277777777779596,
+        "raw_value": "13.277777777779596",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:55.823+00:00",
+        "query_finished_at": "2026-11-17T16:44:55.890+00:00",
+        "query_duration_ms": 67.3,
+        "evaluation_time": "2026-11-17T16:44:55.903+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "cluster": "edge"
+            },
+            "raw_value": "13.277777777779596"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "edge_memory_available_mb",
+        "scope": "cluster",
+        "cluster_id": "edge",
+        "workload_id": null,
+        "template": "memory_available_mb",
+        "source": "node-exporter",
+        "p0_type": "MiB",
+        "unit": "mebibytes",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "node_memory_MemAvailable_bytes{\n  job=\"p0-remote-node-exporter\",\n  cluster=\"edge\"\n} / 1024 / 1024\n",
+        "status": "OK",
+        "value": 367.9296875,
+        "raw_value": "367.9296875",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:55.827+00:00",
+        "query_finished_at": "2026-11-17T16:44:55.901+00:00",
+        "query_duration_ms": 74.2,
+        "evaluation_time": "2026-11-17T16:44:55.908+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "cluster": "edge",
+              "instance": "192.168.0.68:31090",
+              "job": "p0-remote-node-exporter",
+              "role": "edge"
+            },
+            "raw_value": "367.9296875"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "edge_memory_used_percent",
+        "scope": "cluster",
+        "cluster_id": "edge",
+        "workload_id": null,
+        "template": "memory_used_percent",
+        "source": "node-exporter",
+        "p0_type": "percent",
+        "unit": "percent_0_100",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "100 * (\n  1 -\n  node_memory_MemAvailable_bytes{\n    job=\"p0-remote-node-exporter\",\n    cluster=\"edge\"\n  }\n  /\n  node_memory_MemTotal_bytes{\n    job=\"p0-remote-node-exporter\",\n    cluster=\"edge\"\n  }\n)\n",
+        "status": "OK",
+        "value": 77.60020927716144,
+        "raw_value": "77.60020927716144",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:55.837+00:00",
+        "query_finished_at": "2026-11-17T16:44:55.908+00:00",
+        "query_duration_ms": 70.3,
+        "evaluation_time": "2026-11-17T16:44:55.919+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "cluster": "edge",
+              "instance": "192.168.0.68:31090",
+              "job": "p0-remote-node-exporter",
+              "role": "edge"
+            },
+            "raw_value": "77.60020927716144"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "edge_disk_usage_percent",
+        "scope": "cluster",
+        "cluster_id": "edge",
+        "workload_id": null,
+        "template": "disk_usage_percent",
+        "source": "node-exporter",
+        "p0_type": "percent",
+        "unit": "percent_0_100",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "max(\n  100 * (\n    1 -\n    node_filesystem_avail_bytes{\n      job=\"p0-remote-node-exporter\",\n      cluster=\"edge\",\n      mountpoint=\"/\",\n      fstype!~\"tmpfs|overlay|squashfs\"\n    }\n    /\n    node_filesystem_size_bytes{\n      job=\"p0-remote-node-exporter\",\n      cluster=\"edge\",\n      mountpoint=\"/\",\n      fstype!~\"tmpfs|overlay|squashfs\"\n    }\n  )\n)\n",
+        "status": "OK",
+        "value": 43.3281335638096,
+        "raw_value": "43.3281335638096",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:55.840+00:00",
+        "query_finished_at": "2026-11-17T16:44:55.912+00:00",
+        "query_duration_ms": 71.7,
+        "evaluation_time": "2026-11-17T16:44:55.926+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "43.3281335638096"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "edge_network_rx_bps",
+        "scope": "cluster",
+        "cluster_id": "edge",
+        "workload_id": null,
+        "template": "network_rx_bps",
+        "source": "node-exporter",
+        "p0_type": "bits_per_second",
+        "unit": "bits_per_second",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "8 * sum(\n  rate(node_network_receive_bytes_total{\n    job=\"p0-remote-node-exporter\",\n    cluster=\"edge\",\n    device!~\"lo|veth.*|cni.*|flannel.*|cali.*|tunl.*|vxlan.*|docker.*|kube.*\"\n  }[1m])\n)\n",
+        "status": "OK",
+        "value": 27300.266666666663,
+        "raw_value": "27300.266666666663",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:55.842+00:00",
+        "query_finished_at": "2026-11-17T16:44:55.878+00:00",
+        "query_duration_ms": 36.0,
+        "evaluation_time": "2026-11-17T16:44:55.884+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "27300.266666666663"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "edge_network_tx_bps",
+        "scope": "cluster",
+        "cluster_id": "edge",
+        "workload_id": null,
+        "template": "network_tx_bps",
+        "source": "node-exporter",
+        "p0_type": "bits_per_second",
+        "unit": "bits_per_second",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "8 * sum(\n  rate(node_network_transmit_bytes_total{\n    job=\"p0-remote-node-exporter\",\n    cluster=\"edge\",\n    device!~\"lo|veth.*|cni.*|flannel.*|cali.*|tunl.*|vxlan.*|docker.*|kube.*\"\n  }[1m])\n)\n",
+        "status": "OK",
+        "value": 190148.97777777776,
+        "raw_value": "190148.97777777776",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:55.851+00:00",
+        "query_finished_at": "2026-11-17T16:44:55.928+00:00",
+        "query_duration_ms": 76.6,
+        "evaluation_time": "2026-11-17T16:44:55.940+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "190148.97777777776"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "edge_power_watts",
+        "scope": "cluster",
+        "cluster_id": "edge",
+        "workload_id": null,
+        "template": "power_watts",
+        "source": "kepler",
+        "p0_type": "watts",
+        "unit": "watts",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "sum(\n  rate(kepler_node_package_joules_total{\n    job=\"p0-kepler\",\n    cluster=\"edge\"\n  }[1m])\n)\n",
+        "status": "OK",
+        "value": 147.38906666669578,
+        "raw_value": "147.38906666669578",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:55.854+00:00",
+        "query_finished_at": "2026-11-17T16:44:55.921+00:00",
+        "query_duration_ms": 67.7,
+        "evaluation_time": "2026-11-17T16:44:55.935+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "147.38906666669578"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "edge_energy_joules_window",
+        "scope": "cluster",
+        "cluster_id": "edge",
+        "workload_id": null,
+        "template": "energy_joules_window",
+        "source": "kepler",
+        "p0_type": "joules",
+        "unit": "joules",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "sum(\n  increase(kepler_node_package_joules_total{\n    job=\"p0-kepler\",\n    cluster=\"edge\"\n  }[5m])\n)\n",
+        "status": "OK",
+        "value": 44251.80315789423,
+        "raw_value": "44251.80315789423",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:55.865+00:00",
+        "query_finished_at": "2026-11-17T16:44:55.936+00:00",
+        "query_duration_ms": 71.8,
+        "evaluation_time": "2026-11-17T16:44:55.950+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "44251.80315789423"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "edge_swap_total_mb",
+        "scope": "cluster",
+        "cluster_id": "edge",
+        "workload_id": null,
+        "template": "swap_total_mb",
+        "source": "node-exporter",
+        "p0_type": "MiB",
+        "unit": "mebibytes",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "node_memory_SwapTotal_bytes{\n  job=\"p0-remote-node-exporter\",\n  cluster=\"edge\"\n} / 1024 / 1024\n",
+        "status": "OK",
+        "value": 2047.99609375,
+        "raw_value": "2047.99609375",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:55.878+00:00",
+        "query_finished_at": "2026-11-17T16:44:55.945+00:00",
+        "query_duration_ms": 67.2,
+        "evaluation_time": "2026-11-17T16:44:55.958+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "cluster": "edge",
+              "instance": "192.168.0.68:31090",
+              "job": "p0-remote-node-exporter",
+              "role": "edge"
+            },
+            "raw_value": "2047.99609375"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "edge_swap_used_mb",
+        "scope": "cluster",
+        "cluster_id": "edge",
+        "workload_id": null,
+        "template": "swap_used_mb",
+        "source": "node-exporter",
+        "p0_type": "MiB",
+        "unit": "mebibytes",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "(\n  node_memory_SwapTotal_bytes{\n    job=\"p0-remote-node-exporter\",\n    cluster=\"edge\"\n  }\n  -\n  node_memory_SwapFree_bytes{\n    job=\"p0-remote-node-exporter\",\n    cluster=\"edge\"\n  }\n) / 1024 / 1024\n",
+        "status": "OK",
+        "value": 191.1484375,
+        "raw_value": "191.1484375",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:55.890+00:00",
+        "query_finished_at": "2026-11-17T16:44:55.956+00:00",
+        "query_duration_ms": 66.2,
+        "evaluation_time": "2026-11-17T16:44:55.967+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "cluster": "edge",
+              "instance": "192.168.0.68:31090",
+              "job": "p0-remote-node-exporter",
+              "role": "edge"
+            },
+            "raw_value": "191.1484375"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "edge_swap_used_percent",
+        "scope": "cluster",
+        "cluster_id": "edge",
+        "workload_id": null,
+        "template": "swap_used_percent",
+        "source": "node-exporter",
+        "p0_type": "percent",
+        "unit": "percent_0_100",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "100 *\n(\n  node_memory_SwapTotal_bytes{\n    job=\"p0-remote-node-exporter\",\n    cluster=\"edge\"\n  }\n  -\n  node_memory_SwapFree_bytes{\n    job=\"p0-remote-node-exporter\",\n    cluster=\"edge\"\n  }\n)\n/\nclamp_min(\n  node_memory_SwapTotal_bytes{\n    job=\"p0-remote-node-exporter\",\n    cluster=\"edge\"\n  }, 1\n)\n",
+        "status": "OK",
+        "value": 9.333437601924137,
+        "raw_value": "9.333437601924137",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:55.901+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.044+00:00",
+        "query_duration_ms": 142.8,
+        "evaluation_time": "2026-11-17T16:44:56.000+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "cluster": "edge",
+              "instance": "192.168.0.68:31090",
+              "job": "p0-remote-node-exporter",
+              "role": "edge"
+            },
+            "raw_value": "9.333437601924137"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "edge_swap_in_pages_s",
+        "scope": "cluster",
+        "cluster_id": "edge",
+        "workload_id": null,
+        "template": "swap_in_pages_s",
+        "source": "node-exporter",
+        "p0_type": "pages_per_second",
+        "unit": "pages_per_second",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "rate(node_vmstat_pswpin{\n  job=\"p0-remote-node-exporter\",\n  cluster=\"edge\"\n}[1m])\n",
+        "status": "OK",
+        "value": 0.0,
+        "raw_value": "0",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:55.908+00:00",
+        "query_finished_at": "2026-11-17T16:44:55.998+00:00",
+        "query_duration_ms": 90.5,
+        "evaluation_time": "2026-11-17T16:44:56.008+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "cluster": "edge",
+              "instance": "192.168.0.68:31090",
+              "job": "p0-remote-node-exporter",
+              "role": "edge"
+            },
+            "raw_value": "0"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "edge_swap_out_pages_s",
+        "scope": "cluster",
+        "cluster_id": "edge",
+        "workload_id": null,
+        "template": "swap_out_pages_s",
+        "source": "node-exporter",
+        "p0_type": "pages_per_second",
+        "unit": "pages_per_second",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "rate(node_vmstat_pswpout{\n  job=\"p0-remote-node-exporter\",\n  cluster=\"edge\"\n}[1m])\n",
+        "status": "OK",
+        "value": 0.0,
+        "raw_value": "0",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:55.912+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.048+00:00",
+        "query_duration_ms": 135.7,
+        "evaluation_time": "2026-11-17T16:44:56.017+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "cluster": "edge",
+              "instance": "192.168.0.68:31090",
+              "job": "p0-remote-node-exporter",
+              "role": "edge"
+            },
+            "raw_value": "0"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "edge_cpu_system_percent",
+        "scope": "cluster",
+        "cluster_id": "edge",
+        "workload_id": null,
+        "template": "cpu_system_percent",
+        "source": "node-exporter",
+        "p0_type": "percent",
+        "unit": "percent_0_100",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "100 *\nsum by(cluster) (\n  rate(node_cpu_seconds_total{\n    job=\"p0-remote-node-exporter\",\n    cluster=\"edge\",\n    mode=\"system\"\n  }[1m])\n)\n/\ncount by(cluster) (\n  node_cpu_seconds_total{\n    job=\"p0-remote-node-exporter\",\n    cluster=\"edge\",\n    mode=\"idle\"\n  }\n)\n",
+        "status": "OK",
+        "value": 7.488888888890667,
+        "raw_value": "7.488888888890667",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:55.921+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.053+00:00",
+        "query_duration_ms": 131.7,
+        "evaluation_time": "2026-11-17T16:44:56.064+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "cluster": "edge"
+            },
+            "raw_value": "7.488888888890667"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "edge_memory_psi_some_percent",
+        "scope": "cluster",
+        "cluster_id": "edge",
+        "workload_id": null,
+        "template": "memory_psi_some_percent",
+        "source": "node-exporter",
+        "p0_type": "percent",
+        "unit": "percent_0_100",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "100 *\nrate(node_pressure_memory_waiting_seconds_total{\n  job=\"p0-remote-node-exporter\",\n  cluster=\"edge\"\n}[1m])\n",
+        "status": "OK",
+        "value": 0.0,
+        "raw_value": "0",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:55.928+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.061+00:00",
+        "query_duration_ms": 132.5,
+        "evaluation_time": "2026-11-17T16:44:56.034+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "cluster": "edge",
+              "instance": "192.168.0.68:31090",
+              "job": "p0-remote-node-exporter",
+              "role": "edge"
+            },
+            "raw_value": "0"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "edge_memory_psi_full_percent",
+        "scope": "cluster",
+        "cluster_id": "edge",
+        "workload_id": null,
+        "template": "memory_psi_full_percent",
+        "source": "node-exporter",
+        "p0_type": "percent",
+        "unit": "percent_0_100",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "100 *\nrate(node_pressure_memory_stalled_seconds_total{\n  job=\"p0-remote-node-exporter\",\n  cluster=\"edge\"\n}[1m])\n",
+        "status": "OK",
+        "value": 0.0,
+        "raw_value": "0",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:55.936+00:00",
+        "query_finished_at": "2026-11-17T16:44:55.976+00:00",
+        "query_duration_ms": 39.5,
+        "evaluation_time": "2026-11-17T16:44:55.989+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "cluster": "edge",
+              "instance": "192.168.0.68:31090",
+              "job": "p0-remote-node-exporter",
+              "role": "edge"
+            },
+            "raw_value": "0"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "fog_node_ready",
+        "scope": "cluster",
+        "cluster_id": "fog",
+        "workload_id": null,
+        "template": "node_ready",
+        "source": "kube-state-metrics",
+        "p0_type": "boolean",
+        "unit": "boolean_0_1",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "min(\n  kube_node_status_condition{\n    job=\"p0-remote-kube-state-metrics\",\n    cluster=\"fog\",\n    condition=\"Ready\",\n    status=\"true\"\n  }\n)\n",
+        "status": "OK",
+        "value": 1.0,
+        "raw_value": "1",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:55.945+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.074+00:00",
+        "query_duration_ms": 129.1,
+        "evaluation_time": "2026-11-17T16:44:56.084+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "1"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "fog_submariner_control_plane_ready",
+        "scope": "cluster",
+        "cluster_id": "fog",
+        "workload_id": null,
+        "template": "submariner_control_plane_ready",
+        "source": "kube-state-metrics",
+        "p0_type": "boolean",
+        "unit": "boolean_0_1",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "min(\n  max by(pod) (\n    kube_pod_status_ready{\n      namespace=\"submariner-operator\",\n      condition=\"true\",\n      cluster=\"fog\",\n      pod=~\"submariner-(gateway|routeagent|lighthouse-agent|lighthouse-coredns|operator|metrics-proxy).*\"\n    }\n  )\n)\n",
+        "status": "OK",
+        "value": 1.0,
+        "raw_value": "1",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:55.956+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.108+00:00",
+        "query_duration_ms": 151.5,
+        "evaluation_time": "2026-11-17T16:44:56.100+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "1"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "fog_submariner_gateway_ready",
+        "scope": "cluster",
+        "cluster_id": "fog",
+        "workload_id": null,
+        "template": "submariner_gateway_ready",
+        "source": "kube-state-metrics",
+        "p0_type": "boolean",
+        "unit": "boolean_0_1",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "max(\n  kube_pod_status_ready{\n    namespace=\"submariner-operator\",\n    condition=\"true\",\n    cluster=\"fog\",\n    pod=~\"submariner-gateway.*\"\n  }\n)\n",
+        "status": "OK",
+        "value": 1.0,
+        "raw_value": "1",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:55.976+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.097+00:00",
+        "query_duration_ms": 121.5,
+        "evaluation_time": "2026-11-17T16:44:56.112+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "1"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "fog_submariner_routeagent_ready",
+        "scope": "cluster",
+        "cluster_id": "fog",
+        "workload_id": null,
+        "template": "submariner_routeagent_ready",
+        "source": "kube-state-metrics",
+        "p0_type": "boolean",
+        "unit": "boolean_0_1",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "max(\n  kube_pod_status_ready{\n    namespace=\"submariner-operator\",\n    condition=\"true\",\n    cluster=\"fog\",\n    pod=~\"submariner-routeagent.*\"\n  }\n)\n",
+        "status": "OK",
+        "value": 1.0,
+        "raw_value": "1",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:55.998+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.042+00:00",
+        "query_duration_ms": 43.8,
+        "evaluation_time": "2026-11-17T16:44:56.056+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "1"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "fog_lighthouse_agent_ready",
+        "scope": "cluster",
+        "cluster_id": "fog",
+        "workload_id": null,
+        "template": "lighthouse_agent_ready",
+        "source": "kube-state-metrics",
+        "p0_type": "boolean",
+        "unit": "boolean_0_1",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "max(\n  kube_pod_status_ready{\n    namespace=\"submariner-operator\",\n    condition=\"true\",\n    cluster=\"fog\",\n    pod=~\"submariner-lighthouse-agent.*\"\n  }\n)\n",
+        "status": "OK",
+        "value": 1.0,
+        "raw_value": "1",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.042+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.124+00:00",
+        "query_duration_ms": 81.5,
+        "evaluation_time": "2026-11-17T16:44:56.127+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "1"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "fog_lighthouse_coredns_ready",
+        "scope": "cluster",
+        "cluster_id": "fog",
+        "workload_id": null,
+        "template": "lighthouse_coredns_ready",
+        "source": "kube-state-metrics",
+        "p0_type": "boolean",
+        "unit": "boolean_0_1",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "max(\n  kube_pod_status_ready{\n    namespace=\"submariner-operator\",\n    condition=\"true\",\n    cluster=\"fog\",\n    pod=~\"submariner-lighthouse-coredns.*\"\n  }\n)\n",
+        "status": "OK",
+        "value": 1.0,
+        "raw_value": "1",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.044+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.136+00:00",
+        "query_duration_ms": 92.6,
+        "evaluation_time": "2026-11-17T16:44:56.151+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "1"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "fog_kepler_up",
+        "scope": "cluster",
+        "cluster_id": "fog",
+        "workload_id": null,
+        "template": "kepler_up",
+        "source": "kepler",
+        "p0_type": "boolean",
+        "unit": "boolean_0_1",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "max(up{\n  job=\"p0-kepler\",\n  cluster=\"fog\"\n})\n",
+        "status": "OK",
+        "value": 1.0,
+        "raw_value": "1",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.048+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.133+00:00",
+        "query_duration_ms": 85.3,
+        "evaluation_time": "2026-11-17T16:44:56.141+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "1"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "fog_node_exporter_up",
+        "scope": "cluster",
+        "cluster_id": "fog",
+        "workload_id": null,
+        "template": "node_exporter_up",
+        "source": "node-exporter",
+        "p0_type": "boolean",
+        "unit": "boolean_0_1",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "max(up{\n  job=\"p0-remote-node-exporter\",\n  cluster=\"fog\"\n})\n",
+        "status": "OK",
+        "value": 1.0,
+        "raw_value": "1",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.053+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.140+00:00",
+        "query_duration_ms": 87.0,
+        "evaluation_time": "2026-11-17T16:44:56.155+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "1"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "fog_kube_state_metrics_up",
+        "scope": "cluster",
+        "cluster_id": "fog",
+        "workload_id": null,
+        "template": "kube_state_metrics_up",
+        "source": "kube-state-metrics",
+        "p0_type": "boolean",
+        "unit": "boolean_0_1",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "max(up{\n  job=\"p0-remote-kube-state-metrics\",\n  cluster=\"fog\"\n})\n",
+        "status": "OK",
+        "value": 1.0,
+        "raw_value": "1",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.061+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.143+00:00",
+        "query_duration_ms": 82.9,
+        "evaluation_time": "2026-11-17T16:44:56.158+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "1"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "fog_kubelet_cadvisor_up",
+        "scope": "cluster",
+        "cluster_id": "fog",
+        "workload_id": null,
+        "template": "kubelet_cadvisor_up",
+        "source": "kubelet-cadvisor",
+        "p0_type": "boolean",
+        "unit": "boolean_0_1",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "max(up{\n  job=\"p0-remote-kubelet-cadvisor\",\n  cluster=\"fog\"\n})\n",
+        "status": "OK",
+        "value": 1.0,
+        "raw_value": "1",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.074+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.107+00:00",
+        "query_duration_ms": 32.4,
+        "evaluation_time": "2026-11-17T16:44:56.120+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "1"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "fog_cpu_percent",
+        "scope": "cluster",
+        "cluster_id": "fog",
+        "workload_id": null,
+        "template": "cpu_percent",
+        "source": "node-exporter",
+        "p0_type": "percent",
+        "unit": "percent_0_100",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "100 *\nsum by(cluster) (\n  rate(node_cpu_seconds_total{\n    job=\"p0-remote-node-exporter\",\n    cluster=\"fog\",\n    mode!~\"idle|iowait\"\n  }[1m])\n)\n/\ncount by(cluster) (\n  node_cpu_seconds_total{\n    job=\"p0-remote-node-exporter\",\n    cluster=\"fog\",\n    mode=\"idle\"\n  }\n)\n",
+        "status": "OK",
+        "value": 11.555041998135707,
+        "raw_value": "11.555041998135707",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.097+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.182+00:00",
+        "query_duration_ms": 84.9,
+        "evaluation_time": "2026-11-17T16:44:56.196+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "cluster": "fog"
+            },
+            "raw_value": "11.555041998135707"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "fog_memory_available_mb",
+        "scope": "cluster",
+        "cluster_id": "fog",
+        "workload_id": null,
+        "template": "memory_available_mb",
+        "source": "node-exporter",
+        "p0_type": "MiB",
+        "unit": "mebibytes",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "node_memory_MemAvailable_bytes{\n  job=\"p0-remote-node-exporter\",\n  cluster=\"fog\"\n} / 1024 / 1024\n",
+        "status": "OK",
+        "value": 1004.62109375,
+        "raw_value": "1004.62109375",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.107+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.197+00:00",
+        "query_duration_ms": 89.6,
+        "evaluation_time": "2026-11-17T16:44:56.210+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "cluster": "fog",
+              "instance": "192.168.0.67:31090",
+              "job": "p0-remote-node-exporter",
+              "role": "fog"
+            },
+            "raw_value": "1004.62109375"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "fog_memory_used_percent",
+        "scope": "cluster",
+        "cluster_id": "fog",
+        "workload_id": null,
+        "template": "memory_used_percent",
+        "source": "node-exporter",
+        "p0_type": "percent",
+        "unit": "percent_0_100",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "100 * (\n  1 -\n  node_memory_MemAvailable_bytes{\n    job=\"p0-remote-node-exporter\",\n    cluster=\"fog\"\n  }\n  /\n  node_memory_MemTotal_bytes{\n    job=\"p0-remote-node-exporter\",\n    cluster=\"fog\"\n  }\n)\n",
+        "status": "OK",
+        "value": 62.049828386597916,
+        "raw_value": "62.049828386597916",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.108+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.192+00:00",
+        "query_duration_ms": 84.4,
+        "evaluation_time": "2026-11-17T16:44:56.200+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "cluster": "fog",
+              "instance": "192.168.0.67:31090",
+              "job": "p0-remote-node-exporter",
+              "role": "fog"
+            },
+            "raw_value": "62.049828386597916"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "fog_disk_usage_percent",
+        "scope": "cluster",
+        "cluster_id": "fog",
+        "workload_id": null,
+        "template": "disk_usage_percent",
+        "source": "node-exporter",
+        "p0_type": "percent",
+        "unit": "percent_0_100",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "max(\n  100 * (\n    1 -\n    node_filesystem_avail_bytes{\n      job=\"p0-remote-node-exporter\",\n      cluster=\"fog\",\n      mountpoint=\"/\",\n      fstype!~\"tmpfs|overlay|squashfs\"\n    }\n    /\n    node_filesystem_size_bytes{\n      job=\"p0-remote-node-exporter\",\n      cluster=\"fog\",\n      mountpoint=\"/\",\n      fstype!~\"tmpfs|overlay|squashfs\"\n    }\n  )\n)\n",
+        "status": "OK",
+        "value": 51.30684210766927,
+        "raw_value": "51.30684210766927",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.124+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.200+00:00",
+        "query_duration_ms": 76.6,
+        "evaluation_time": "2026-11-17T16:44:56.215+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "51.30684210766927"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "fog_network_rx_bps",
+        "scope": "cluster",
+        "cluster_id": "fog",
+        "workload_id": null,
+        "template": "network_rx_bps",
+        "source": "node-exporter",
+        "p0_type": "bits_per_second",
+        "unit": "bits_per_second",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "8 * sum(\n  rate(node_network_receive_bytes_total{\n    job=\"p0-remote-node-exporter\",\n    cluster=\"fog\",\n    device!~\"lo|veth.*|cni.*|flannel.*|cali.*|tunl.*|vxlan.*|docker.*|kube.*\"\n  }[1m])\n)\n",
+        "status": "OK",
+        "value": 29325.629972001243,
+        "raw_value": "29325.629972001243",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.133+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.206+00:00",
+        "query_duration_ms": 72.7,
+        "evaluation_time": "2026-11-17T16:44:56.218+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "29325.629972001243"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "fog_network_tx_bps",
+        "scope": "cluster",
+        "cluster_id": "fog",
+        "workload_id": null,
+        "template": "network_tx_bps",
+        "source": "node-exporter",
+        "p0_type": "bits_per_second",
+        "unit": "bits_per_second",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "8 * sum(\n  rate(node_network_transmit_bytes_total{\n    job=\"p0-remote-node-exporter\",\n    cluster=\"fog\",\n    device!~\"lo|veth.*|cni.*|flannel.*|cali.*|tunl.*|vxlan.*|docker.*|kube.*\"\n  }[1m])\n)\n",
+        "status": "OK",
+        "value": 243315.76374383364,
+        "raw_value": "243315.76374383364",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.136+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.160+00:00",
+        "query_duration_ms": 23.6,
+        "evaluation_time": "2026-11-17T16:44:56.174+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "243315.76374383364"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "fog_power_watts",
+        "scope": "cluster",
+        "cluster_id": "fog",
+        "workload_id": null,
+        "template": "power_watts",
+        "source": "kepler",
+        "p0_type": "watts",
+        "unit": "watts",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "sum(\n  rate(kepler_node_package_joules_total{\n    job=\"p0-kepler\",\n    cluster=\"fog\"\n  }[1m])\n)\n",
+        "status": "OK",
+        "value": 147.61273333330948,
+        "raw_value": "147.61273333330948",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.140+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.215+00:00",
+        "query_duration_ms": 75.0,
+        "evaluation_time": "2026-11-17T16:44:56.229+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "147.61273333330948"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "fog_energy_joules_window",
+        "scope": "cluster",
+        "cluster_id": "fog",
+        "workload_id": null,
+        "template": "energy_joules_window",
+        "source": "kepler",
+        "p0_type": "joules",
+        "unit": "joules",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "sum(\n  increase(kepler_node_package_joules_total{\n    job=\"p0-kepler\",\n    cluster=\"fog\"\n  }[5m])\n)\n",
+        "status": "OK",
+        "value": 44280.80842105966,
+        "raw_value": "44280.80842105966",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.143+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.222+00:00",
+        "query_duration_ms": 78.3,
+        "evaluation_time": "2026-11-17T16:44:56.237+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "44280.80842105966"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "fog_swap_total_mb",
+        "scope": "cluster",
+        "cluster_id": "fog",
+        "workload_id": null,
+        "template": "swap_total_mb",
+        "source": "node-exporter",
+        "p0_type": "MiB",
+        "unit": "mebibytes",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "node_memory_SwapTotal_bytes{\n  job=\"p0-remote-node-exporter\",\n  cluster=\"fog\"\n} / 1024 / 1024\n",
+        "status": "OK",
+        "value": 2079.99609375,
+        "raw_value": "2079.99609375",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.160+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.225+00:00",
+        "query_duration_ms": 64.6,
+        "evaluation_time": "2026-11-17T16:44:56.240+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "cluster": "fog",
+              "instance": "192.168.0.67:31090",
+              "job": "p0-remote-node-exporter",
+              "role": "fog"
+            },
+            "raw_value": "2079.99609375"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "fog_swap_used_mb",
+        "scope": "cluster",
+        "cluster_id": "fog",
+        "workload_id": null,
+        "template": "swap_used_mb",
+        "source": "node-exporter",
+        "p0_type": "MiB",
+        "unit": "mebibytes",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "(\n  node_memory_SwapTotal_bytes{\n    job=\"p0-remote-node-exporter\",\n    cluster=\"fog\"\n  }\n  -\n  node_memory_SwapFree_bytes{\n    job=\"p0-remote-node-exporter\",\n    cluster=\"fog\"\n  }\n) / 1024 / 1024\n",
+        "status": "OK",
+        "value": 41.97265625,
+        "raw_value": "41.97265625",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.182+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.230+00:00",
+        "query_duration_ms": 47.4,
+        "evaluation_time": "2026-11-17T16:44:56.244+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "cluster": "fog",
+              "instance": "192.168.0.67:31090",
+              "job": "p0-remote-node-exporter",
+              "role": "fog"
+            },
+            "raw_value": "41.97265625"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "fog_swap_used_percent",
+        "scope": "cluster",
+        "cluster_id": "fog",
+        "workload_id": null,
+        "template": "swap_used_percent",
+        "source": "node-exporter",
+        "p0_type": "percent",
+        "unit": "percent_0_100",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "100 *\n(\n  node_memory_SwapTotal_bytes{\n    job=\"p0-remote-node-exporter\",\n    cluster=\"fog\"\n  }\n  -\n  node_memory_SwapFree_bytes{\n    job=\"p0-remote-node-exporter\",\n    cluster=\"fog\"\n  }\n)\n/\nclamp_min(\n  node_memory_SwapTotal_bytes{\n    job=\"p0-remote-node-exporter\",\n    cluster=\"fog\"\n  }, 1\n)\n",
+        "status": "OK",
+        "value": 2.017919955528763,
+        "raw_value": "2.017919955528763",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.192+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.233+00:00",
+        "query_duration_ms": 41.1,
+        "evaluation_time": "2026-11-17T16:44:56.248+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "cluster": "fog",
+              "instance": "192.168.0.67:31090",
+              "job": "p0-remote-node-exporter",
+              "role": "fog"
+            },
+            "raw_value": "2.017919955528763"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "fog_swap_in_pages_s",
+        "scope": "cluster",
+        "cluster_id": "fog",
+        "workload_id": null,
+        "template": "swap_in_pages_s",
+        "source": "node-exporter",
+        "p0_type": "pages_per_second",
+        "unit": "pages_per_second",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "rate(node_vmstat_pswpin{\n  job=\"p0-remote-node-exporter\",\n  cluster=\"fog\"\n}[1m])\n",
+        "status": "OK",
+        "value": 0.0,
+        "raw_value": "0",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.197+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.237+00:00",
+        "query_duration_ms": 40.3,
+        "evaluation_time": "2026-11-17T16:44:56.252+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "cluster": "fog",
+              "instance": "192.168.0.67:31090",
+              "job": "p0-remote-node-exporter",
+              "role": "fog"
+            },
+            "raw_value": "0"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "fog_swap_out_pages_s",
+        "scope": "cluster",
+        "cluster_id": "fog",
+        "workload_id": null,
+        "template": "swap_out_pages_s",
+        "source": "node-exporter",
+        "p0_type": "pages_per_second",
+        "unit": "pages_per_second",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "rate(node_vmstat_pswpout{\n  job=\"p0-remote-node-exporter\",\n  cluster=\"fog\"\n}[1m])\n",
+        "status": "OK",
+        "value": 0.0,
+        "raw_value": "0",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.200+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.241+00:00",
+        "query_duration_ms": 40.9,
+        "evaluation_time": "2026-11-17T16:44:56.256+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "cluster": "fog",
+              "instance": "192.168.0.67:31090",
+              "job": "p0-remote-node-exporter",
+              "role": "fog"
+            },
+            "raw_value": "0"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "fog_cpu_system_percent",
+        "scope": "cluster",
+        "cluster_id": "fog",
+        "workload_id": null,
+        "template": "cpu_system_percent",
+        "source": "node-exporter",
+        "p0_type": "percent",
+        "unit": "percent_0_100",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "100 *\nsum by(cluster) (\n  rate(node_cpu_seconds_total{\n    job=\"p0-remote-node-exporter\",\n    cluster=\"fog\",\n    mode=\"system\"\n  }[1m])\n)\n/\ncount by(cluster) (\n  node_cpu_seconds_total{\n    job=\"p0-remote-node-exporter\",\n    cluster=\"fog\",\n    mode=\"idle\"\n  }\n)\n",
+        "status": "OK",
+        "value": 5.925662563145341,
+        "raw_value": "5.925662563145341",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.206+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.251+00:00",
+        "query_duration_ms": 45.0,
+        "evaluation_time": "2026-11-17T16:44:56.265+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "cluster": "fog"
+            },
+            "raw_value": "5.925662563145341"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "fog_memory_psi_some_percent",
+        "scope": "cluster",
+        "cluster_id": "fog",
+        "workload_id": null,
+        "template": "memory_psi_some_percent",
+        "source": "node-exporter",
+        "p0_type": "percent",
+        "unit": "percent_0_100",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "100 *\nrate(node_pressure_memory_waiting_seconds_total{\n  job=\"p0-remote-node-exporter\",\n  cluster=\"fog\"\n}[1m])\n",
+        "status": "OK",
+        "value": 0.0,
+        "raw_value": "0",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.215+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.253+00:00",
+        "query_duration_ms": 38.0,
+        "evaluation_time": "2026-11-17T16:44:56.269+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "cluster": "fog",
+              "instance": "192.168.0.67:31090",
+              "job": "p0-remote-node-exporter",
+              "role": "fog"
+            },
+            "raw_value": "0"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "fog_memory_psi_full_percent",
+        "scope": "cluster",
+        "cluster_id": "fog",
+        "workload_id": null,
+        "template": "memory_psi_full_percent",
+        "source": "node-exporter",
+        "p0_type": "percent",
+        "unit": "percent_0_100",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "100 *\nrate(node_pressure_memory_stalled_seconds_total{\n  job=\"p0-remote-node-exporter\",\n  cluster=\"fog\"\n}[1m])\n",
+        "status": "OK",
+        "value": 0.0,
+        "raw_value": "0",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.222+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.258+00:00",
+        "query_duration_ms": 36.3,
+        "evaluation_time": "2026-11-17T16:44:56.272+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "cluster": "fog",
+              "instance": "192.168.0.67:31090",
+              "job": "p0-remote-node-exporter",
+              "role": "fog"
+            },
+            "raw_value": "0"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "cloud_node_ready",
+        "scope": "cluster",
+        "cluster_id": "cloud",
+        "workload_id": null,
+        "template": "node_ready",
+        "source": "kube-state-metrics",
+        "p0_type": "boolean",
+        "unit": "boolean_0_1",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "min(\n  kube_node_status_condition{\n    job=\"p0-remote-kube-state-metrics\",\n    cluster=\"cloud\",\n    condition=\"Ready\",\n    status=\"true\"\n  }\n)\n",
+        "status": "OK",
+        "value": 1.0,
+        "raw_value": "1",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.225+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.260+00:00",
+        "query_duration_ms": 35.7,
+        "evaluation_time": "2026-11-17T16:44:56.277+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "1"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "cloud_submariner_control_plane_ready",
+        "scope": "cluster",
+        "cluster_id": "cloud",
+        "workload_id": null,
+        "template": "submariner_control_plane_ready",
+        "source": "kube-state-metrics",
+        "p0_type": "boolean",
+        "unit": "boolean_0_1",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "min(\n  max by(pod) (\n    kube_pod_status_ready{\n      namespace=\"submariner-operator\",\n      condition=\"true\",\n      cluster=\"cloud\",\n      pod=~\"submariner-(gateway|routeagent|lighthouse-agent|lighthouse-coredns|operator|metrics-proxy).*\"\n    }\n  )\n)\n",
+        "status": "OK",
+        "value": 1.0,
+        "raw_value": "1",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.230+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.265+00:00",
+        "query_duration_ms": 34.8,
+        "evaluation_time": "2026-11-17T16:44:56.279+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "1"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "cloud_submariner_gateway_ready",
+        "scope": "cluster",
+        "cluster_id": "cloud",
+        "workload_id": null,
+        "template": "submariner_gateway_ready",
+        "source": "kube-state-metrics",
+        "p0_type": "boolean",
+        "unit": "boolean_0_1",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "max(\n  kube_pod_status_ready{\n    namespace=\"submariner-operator\",\n    condition=\"true\",\n    cluster=\"cloud\",\n    pod=~\"submariner-gateway.*\"\n  }\n)\n",
+        "status": "OK",
+        "value": 1.0,
+        "raw_value": "1",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.233+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.247+00:00",
+        "query_duration_ms": 13.4,
+        "evaluation_time": "2026-11-17T16:44:56.263+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "1"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "cloud_submariner_routeagent_ready",
+        "scope": "cluster",
+        "cluster_id": "cloud",
+        "workload_id": null,
+        "template": "submariner_routeagent_ready",
+        "source": "kube-state-metrics",
+        "p0_type": "boolean",
+        "unit": "boolean_0_1",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "max(\n  kube_pod_status_ready{\n    namespace=\"submariner-operator\",\n    condition=\"true\",\n    cluster=\"cloud\",\n    pod=~\"submariner-routeagent.*\"\n  }\n)\n",
+        "status": "OK",
+        "value": 1.0,
+        "raw_value": "1",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.237+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.284+00:00",
+        "query_duration_ms": 47.0,
+        "evaluation_time": "2026-11-17T16:44:56.299+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "1"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "cloud_lighthouse_agent_ready",
+        "scope": "cluster",
+        "cluster_id": "cloud",
+        "workload_id": null,
+        "template": "lighthouse_agent_ready",
+        "source": "kube-state-metrics",
+        "p0_type": "boolean",
+        "unit": "boolean_0_1",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "max(\n  kube_pod_status_ready{\n    namespace=\"submariner-operator\",\n    condition=\"true\",\n    cluster=\"cloud\",\n    pod=~\"submariner-lighthouse-agent.*\"\n  }\n)\n",
+        "status": "OK",
+        "value": 1.0,
+        "raw_value": "1",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.241+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.287+00:00",
+        "query_duration_ms": 45.6,
+        "evaluation_time": "2026-11-17T16:44:56.303+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "1"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "cloud_lighthouse_coredns_ready",
+        "scope": "cluster",
+        "cluster_id": "cloud",
+        "workload_id": null,
+        "template": "lighthouse_coredns_ready",
+        "source": "kube-state-metrics",
+        "p0_type": "boolean",
+        "unit": "boolean_0_1",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "max(\n  kube_pod_status_ready{\n    namespace=\"submariner-operator\",\n    condition=\"true\",\n    cluster=\"cloud\",\n    pod=~\"submariner-lighthouse-coredns.*\"\n  }\n)\n",
+        "status": "OK",
+        "value": 1.0,
+        "raw_value": "1",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.247+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.289+00:00",
+        "query_duration_ms": 41.9,
+        "evaluation_time": "2026-11-17T16:44:56.305+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "1"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "cloud_kepler_up",
+        "scope": "cluster",
+        "cluster_id": "cloud",
+        "workload_id": null,
+        "template": "kepler_up",
+        "source": "kepler",
+        "p0_type": "boolean",
+        "unit": "boolean_0_1",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "max(up{\n  job=\"p0-kepler\",\n  cluster=\"cloud\"\n})\n",
+        "status": "OK",
+        "value": 1.0,
+        "raw_value": "1",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.251+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.294+00:00",
+        "query_duration_ms": 42.9,
+        "evaluation_time": "2026-11-17T16:44:56.308+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "1"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "cloud_node_exporter_up",
+        "scope": "cluster",
+        "cluster_id": "cloud",
+        "workload_id": null,
+        "template": "node_exporter_up",
+        "source": "node-exporter",
+        "p0_type": "boolean",
+        "unit": "boolean_0_1",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "max(up{\n  job=\"p0-remote-node-exporter\",\n  cluster=\"cloud\"\n})\n",
+        "status": "OK",
+        "value": 1.0,
+        "raw_value": "1",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.253+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.296+00:00",
+        "query_duration_ms": 42.8,
+        "evaluation_time": "2026-11-17T16:44:56.313+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "1"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "cloud_kube_state_metrics_up",
+        "scope": "cluster",
+        "cluster_id": "cloud",
+        "workload_id": null,
+        "template": "kube_state_metrics_up",
+        "source": "kube-state-metrics",
+        "p0_type": "boolean",
+        "unit": "boolean_0_1",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "max(up{\n  job=\"p0-remote-kube-state-metrics\",\n  cluster=\"cloud\"\n})\n",
+        "status": "OK",
+        "value": 1.0,
+        "raw_value": "1",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.258+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.275+00:00",
+        "query_duration_ms": 16.9,
+        "evaluation_time": "2026-11-17T16:44:56.292+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "1"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "cloud_kubelet_cadvisor_up",
+        "scope": "cluster",
+        "cluster_id": "cloud",
+        "workload_id": null,
+        "template": "kubelet_cadvisor_up",
+        "source": "kubelet-cadvisor",
+        "p0_type": "boolean",
+        "unit": "boolean_0_1",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "max(up{\n  job=\"p0-remote-kubelet-cadvisor\",\n  cluster=\"cloud\"\n})\n",
+        "status": "OK",
+        "value": 1.0,
+        "raw_value": "1",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.260+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.304+00:00",
+        "query_duration_ms": 43.3,
+        "evaluation_time": "2026-11-17T16:44:56.320+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "1"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "cloud_cpu_percent",
+        "scope": "cluster",
+        "cluster_id": "cloud",
+        "workload_id": null,
+        "template": "cpu_percent",
+        "source": "node-exporter",
+        "p0_type": "percent",
+        "unit": "percent_0_100",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "100 *\nsum by(cluster) (\n  rate(node_cpu_seconds_total{\n    job=\"p0-remote-node-exporter\",\n    cluster=\"cloud\",\n    mode!~\"idle|iowait\"\n  }[1m])\n)\n/\ncount by(cluster) (\n  node_cpu_seconds_total{\n    job=\"p0-remote-node-exporter\",\n    cluster=\"cloud\",\n    mode=\"idle\"\n  }\n)\n",
+        "status": "OK",
+        "value": 8.827777777777781,
+        "raw_value": "8.827777777777781",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.265+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.307+00:00",
+        "query_duration_ms": 42.1,
+        "evaluation_time": "2026-11-17T16:44:56.322+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "cluster": "cloud"
+            },
+            "raw_value": "8.827777777777781"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "cloud_memory_available_mb",
+        "scope": "cluster",
+        "cluster_id": "cloud",
+        "workload_id": null,
+        "template": "memory_available_mb",
+        "source": "node-exporter",
+        "p0_type": "MiB",
+        "unit": "mebibytes",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "node_memory_MemAvailable_bytes{\n  job=\"p0-remote-node-exporter\",\n  cluster=\"cloud\"\n} / 1024 / 1024\n",
+        "status": "OK",
+        "value": 1761.66796875,
+        "raw_value": "1761.66796875",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.275+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.310+00:00",
+        "query_duration_ms": 35.3,
+        "evaluation_time": "2026-11-17T16:44:56.326+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "cluster": "cloud",
+              "instance": "192.168.0.66:31090",
+              "job": "p0-remote-node-exporter",
+              "role": "cloud"
+            },
+            "raw_value": "1761.66796875"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "cloud_memory_used_percent",
+        "scope": "cluster",
+        "cluster_id": "cloud",
+        "workload_id": null,
+        "template": "memory_used_percent",
+        "source": "node-exporter",
+        "p0_type": "percent",
+        "unit": "percent_0_100",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "100 * (\n  1 -\n  node_memory_MemAvailable_bytes{\n    job=\"p0-remote-node-exporter\",\n    cluster=\"cloud\"\n  }\n  /\n  node_memory_MemTotal_bytes{\n    job=\"p0-remote-node-exporter\",\n    cluster=\"cloud\"\n  }\n)\n",
+        "status": "OK",
+        "value": 48.157467896362526,
+        "raw_value": "48.157467896362526",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.284+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.313+00:00",
+        "query_duration_ms": 29.2,
+        "evaluation_time": "2026-11-17T16:44:56.329+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "cluster": "cloud",
+              "instance": "192.168.0.66:31090",
+              "job": "p0-remote-node-exporter",
+              "role": "cloud"
+            },
+            "raw_value": "48.157467896362526"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "cloud_disk_usage_percent",
+        "scope": "cluster",
+        "cluster_id": "cloud",
+        "workload_id": null,
+        "template": "disk_usage_percent",
+        "source": "node-exporter",
+        "p0_type": "percent",
+        "unit": "percent_0_100",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "max(\n  100 * (\n    1 -\n    node_filesystem_avail_bytes{\n      job=\"p0-remote-node-exporter\",\n      cluster=\"cloud\",\n      mountpoint=\"/\",\n      fstype!~\"tmpfs|overlay|squashfs\"\n    }\n    /\n    node_filesystem_size_bytes{\n      job=\"p0-remote-node-exporter\",\n      cluster=\"cloud\",\n      mountpoint=\"/\",\n      fstype!~\"tmpfs|overlay|squashfs\"\n    }\n  )\n)\n",
+        "status": "OK",
+        "value": 34.825877172129196,
+        "raw_value": "34.825877172129196",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.287+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.318+00:00",
+        "query_duration_ms": 31.6,
+        "evaluation_time": "2026-11-17T16:44:56.333+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "34.825877172129196"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "cloud_network_rx_bps",
+        "scope": "cluster",
+        "cluster_id": "cloud",
+        "workload_id": null,
+        "template": "network_rx_bps",
+        "source": "node-exporter",
+        "p0_type": "bits_per_second",
+        "unit": "bits_per_second",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "8 * sum(\n  rate(node_network_receive_bytes_total{\n    job=\"p0-remote-node-exporter\",\n    cluster=\"cloud\",\n    device!~\"lo|veth.*|cni.*|flannel.*|cali.*|tunl.*|vxlan.*|docker.*|kube.*\"\n  }[1m])\n)\n",
+        "status": "OK",
+        "value": 19714.488888888885,
+        "raw_value": "19714.488888888885",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.289+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.321+00:00",
+        "query_duration_ms": 31.9,
+        "evaluation_time": "2026-11-17T16:44:56.338+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "19714.488888888885"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "cloud_network_tx_bps",
+        "scope": "cluster",
+        "cluster_id": "cloud",
+        "workload_id": null,
+        "template": "network_tx_bps",
+        "source": "node-exporter",
+        "p0_type": "bits_per_second",
+        "unit": "bits_per_second",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "8 * sum(\n  rate(node_network_transmit_bytes_total{\n    job=\"p0-remote-node-exporter\",\n    cluster=\"cloud\",\n    device!~\"lo|veth.*|cni.*|flannel.*|cali.*|tunl.*|vxlan.*|docker.*|kube.*\"\n  }[1m])\n)\n",
+        "status": "OK",
+        "value": 232471.64444444442,
+        "raw_value": "232471.64444444442",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.294+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.330+00:00",
+        "query_duration_ms": 36.2,
+        "evaluation_time": "2026-11-17T16:44:56.343+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "232471.64444444442"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "cloud_power_watts",
+        "scope": "cluster",
+        "cluster_id": "cloud",
+        "workload_id": null,
+        "template": "power_watts",
+        "source": "kepler",
+        "p0_type": "watts",
+        "unit": "watts",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "sum(\n  rate(kepler_node_package_joules_total{\n    job=\"p0-kepler\",\n    cluster=\"cloud\"\n  }[1m])\n)\n",
+        "status": "OK",
+        "value": 147.64020000000016,
+        "raw_value": "147.64020000000016",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.296+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.333+00:00",
+        "query_duration_ms": 36.8,
+        "evaluation_time": "2026-11-17T16:44:56.349+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "147.64020000000016"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "cloud_energy_joules_window",
+        "scope": "cluster",
+        "cluster_id": "cloud",
+        "workload_id": null,
+        "template": "energy_joules_window",
+        "source": "kepler",
+        "p0_type": "joules",
+        "unit": "joules",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "sum(\n  increase(kepler_node_package_joules_total{\n    job=\"p0-kepler\",\n    cluster=\"cloud\"\n  }[5m])\n)\n",
+        "status": "OK",
+        "value": 44293.231578947314,
+        "raw_value": "44293.231578947314",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.304+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.336+00:00",
+        "query_duration_ms": 32.3,
+        "evaluation_time": "2026-11-17T16:44:56.352+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "44293.231578947314"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "cloud_swap_total_mb",
+        "scope": "cluster",
+        "cluster_id": "cloud",
+        "workload_id": null,
+        "template": "swap_total_mb",
+        "source": "node-exporter",
+        "p0_type": "MiB",
+        "unit": "mebibytes",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "node_memory_SwapTotal_bytes{\n  job=\"p0-remote-node-exporter\",\n  cluster=\"cloud\"\n} / 1024 / 1024\n",
+        "status": "OK",
+        "value": 3909.99609375,
+        "raw_value": "3909.99609375",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.307+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.339+00:00",
+        "query_duration_ms": 31.9,
+        "evaluation_time": "2026-11-17T16:44:56.355+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "cluster": "cloud",
+              "instance": "192.168.0.66:31090",
+              "job": "p0-remote-node-exporter",
+              "role": "cloud"
+            },
+            "raw_value": "3909.99609375"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "cloud_swap_used_mb",
+        "scope": "cluster",
+        "cluster_id": "cloud",
+        "workload_id": null,
+        "template": "swap_used_mb",
+        "source": "node-exporter",
+        "p0_type": "MiB",
+        "unit": "mebibytes",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "(\n  node_memory_SwapTotal_bytes{\n    job=\"p0-remote-node-exporter\",\n    cluster=\"cloud\"\n  }\n  -\n  node_memory_SwapFree_bytes{\n    job=\"p0-remote-node-exporter\",\n    cluster=\"cloud\"\n  }\n) / 1024 / 1024\n",
+        "status": "OK",
+        "value": 0.00390625,
+        "raw_value": "0.00390625",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.310+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.364+00:00",
+        "query_duration_ms": 53.7,
+        "evaluation_time": "2026-11-17T16:44:56.381+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "cluster": "cloud",
+              "instance": "192.168.0.66:31090",
+              "job": "p0-remote-node-exporter",
+              "role": "cloud"
+            },
+            "raw_value": "0.00390625"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "cloud_swap_used_percent",
+        "scope": "cluster",
+        "cluster_id": "cloud",
+        "workload_id": null,
+        "template": "swap_used_percent",
+        "source": "node-exporter",
+        "p0_type": "percent",
+        "unit": "percent_0_100",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "100 *\n(\n  node_memory_SwapTotal_bytes{\n    job=\"p0-remote-node-exporter\",\n    cluster=\"cloud\"\n  }\n  -\n  node_memory_SwapFree_bytes{\n    job=\"p0-remote-node-exporter\",\n    cluster=\"cloud\"\n  }\n)\n/\nclamp_min(\n  node_memory_SwapTotal_bytes{\n    job=\"p0-remote-node-exporter\",\n    cluster=\"cloud\"\n  }, 1\n)\n",
+        "status": "OK",
+        "value": 9.990419187998709e-05,
+        "raw_value": "0.00009990419187998709",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.313+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.350+00:00",
+        "query_duration_ms": 37.1,
+        "evaluation_time": "2026-11-17T16:44:56.366+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "cluster": "cloud",
+              "instance": "192.168.0.66:31090",
+              "job": "p0-remote-node-exporter",
+              "role": "cloud"
+            },
+            "raw_value": "0.00009990419187998709"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "cloud_swap_in_pages_s",
+        "scope": "cluster",
+        "cluster_id": "cloud",
+        "workload_id": null,
+        "template": "swap_in_pages_s",
+        "source": "node-exporter",
+        "p0_type": "pages_per_second",
+        "unit": "pages_per_second",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "rate(node_vmstat_pswpin{\n  job=\"p0-remote-node-exporter\",\n  cluster=\"cloud\"\n}[1m])\n",
+        "status": "OK",
+        "value": 0.0,
+        "raw_value": "0",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.318+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.354+00:00",
+        "query_duration_ms": 35.7,
+        "evaluation_time": "2026-11-17T16:44:56.369+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "cluster": "cloud",
+              "instance": "192.168.0.66:31090",
+              "job": "p0-remote-node-exporter",
+              "role": "cloud"
+            },
+            "raw_value": "0"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "cloud_swap_out_pages_s",
+        "scope": "cluster",
+        "cluster_id": "cloud",
+        "workload_id": null,
+        "template": "swap_out_pages_s",
+        "source": "node-exporter",
+        "p0_type": "pages_per_second",
+        "unit": "pages_per_second",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "rate(node_vmstat_pswpout{\n  job=\"p0-remote-node-exporter\",\n  cluster=\"cloud\"\n}[1m])\n",
+        "status": "OK",
+        "value": 0.0,
+        "raw_value": "0",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.321+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.357+00:00",
+        "query_duration_ms": 36.4,
+        "evaluation_time": "2026-11-17T16:44:56.374+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "cluster": "cloud",
+              "instance": "192.168.0.66:31090",
+              "job": "p0-remote-node-exporter",
+              "role": "cloud"
+            },
+            "raw_value": "0"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "cloud_cpu_system_percent",
+        "scope": "cluster",
+        "cluster_id": "cloud",
+        "workload_id": null,
+        "template": "cpu_system_percent",
+        "source": "node-exporter",
+        "p0_type": "percent",
+        "unit": "percent_0_100",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "100 *\nsum by(cluster) (\n  rate(node_cpu_seconds_total{\n    job=\"p0-remote-node-exporter\",\n    cluster=\"cloud\",\n    mode=\"system\"\n  }[1m])\n)\n/\ncount by(cluster) (\n  node_cpu_seconds_total{\n    job=\"p0-remote-node-exporter\",\n    cluster=\"cloud\",\n    mode=\"idle\"\n  }\n)\n",
+        "status": "OK",
+        "value": 4.666666666666669,
+        "raw_value": "4.666666666666669",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.330+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.361+00:00",
+        "query_duration_ms": 31.4,
+        "evaluation_time": "2026-11-17T16:44:56.377+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "cluster": "cloud"
+            },
+            "raw_value": "4.666666666666669"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "cloud_memory_psi_some_percent",
+        "scope": "cluster",
+        "cluster_id": "cloud",
+        "workload_id": null,
+        "template": "memory_psi_some_percent",
+        "source": "node-exporter",
+        "p0_type": "percent",
+        "unit": "percent_0_100",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "100 *\nrate(node_pressure_memory_waiting_seconds_total{\n  job=\"p0-remote-node-exporter\",\n  cluster=\"cloud\"\n}[1m])\n",
+        "status": "OK",
+        "value": 0.0,
+        "raw_value": "0",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.333+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.378+00:00",
+        "query_duration_ms": 44.7,
+        "evaluation_time": "2026-11-17T16:44:56.392+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "cluster": "cloud",
+              "instance": "192.168.0.66:31090",
+              "job": "p0-remote-node-exporter",
+              "role": "cloud"
+            },
+            "raw_value": "0"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "cloud_memory_psi_full_percent",
+        "scope": "cluster",
+        "cluster_id": "cloud",
+        "workload_id": null,
+        "template": "memory_psi_full_percent",
+        "source": "node-exporter",
+        "p0_type": "percent",
+        "unit": "percent_0_100",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "100 *\nrate(node_pressure_memory_stalled_seconds_total{\n  job=\"p0-remote-node-exporter\",\n  cluster=\"cloud\"\n}[1m])\n",
+        "status": "OK",
+        "value": 0.0,
+        "raw_value": "0",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.336+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.382+00:00",
+        "query_duration_ms": 46.1,
+        "evaluation_time": "2026-11-17T16:44:56.397+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "cluster": "cloud",
+              "instance": "192.168.0.66:31090",
+              "job": "p0-remote-node-exporter",
+              "role": "cloud"
+            },
+            "raw_value": "0"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "client_latency_ms",
+        "scope": "workload",
+        "cluster_id": null,
+        "workload_id": "client",
+        "template": "latency_ms",
+        "source": "cloudprober",
+        "p0_type": "milliseconds",
+        "unit": "milliseconds",
+        "collection": "promql_scalar",
+        "required": true,
+        "query": "(\n  sum by (probe, dst) (\n    rate(latency{\n      job=\"cloudprober\",\n      probe=\"http_workload_client_edge_health\"\n    }[1m])\n  )\n  /\n  sum by (probe, dst) (\n    rate(success{\n      job=\"cloudprober\",\n      probe=\"http_workload_client_edge_health\"\n    }[1m])\n  )\n) / 1000\n",
+        "status": "OK",
+        "value": 61.10784015000661,
+        "raw_value": "61.10784015000661",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.339+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.386+00:00",
+        "query_duration_ms": 46.8,
+        "evaluation_time": "2026-11-17T16:44:56.401+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "dst": "http-workload-client.p0-app.svc.clusterset.local",
+              "probe": "http_workload_client_edge_health"
+            },
+            "raw_value": "61.10784015000661"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "client_success_rate",
+        "scope": "workload",
+        "cluster_id": null,
+        "workload_id": "client",
+        "template": "success_rate",
+        "source": "cloudprober",
+        "p0_type": "percent",
+        "unit": "percent_0_100",
+        "collection": "promql_scalar",
+        "required": true,
+        "query": "100 *\nsum by (probe, dst) (\n  rate(success{\n    job=\"cloudprober\",\n    probe=\"http_workload_client_edge_health\"\n  }[1m])\n)\n/\nsum by (probe, dst) (\n  rate(total{\n    job=\"cloudprober\",\n    probe=\"http_workload_client_edge_health\"\n  }[1m])\n)\n",
+        "status": "OK",
+        "value": 100.0,
+        "raw_value": "100",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.350+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.388+00:00",
+        "query_duration_ms": 37.5,
+        "evaluation_time": "2026-11-17T16:44:56.404+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "dst": "http-workload-client.p0-app.svc.clusterset.local",
+              "probe": "http_workload_client_edge_health"
+            },
+            "raw_value": "100"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "client_error_rate",
+        "scope": "workload",
+        "cluster_id": null,
+        "workload_id": "client",
+        "template": "error_rate",
+        "source": "cloudprober",
+        "p0_type": "percent",
+        "unit": "percent_0_100",
+        "collection": "promql_scalar",
+        "required": true,
+        "query": "100 *\nsum by (probe, dst) (\n  rate(failure{\n    job=\"cloudprober\",\n    probe=\"http_workload_client_edge_health\"\n  }[1m])\n)\n/\nsum by (probe, dst) (\n  rate(total{\n    job=\"cloudprober\",\n    probe=\"http_workload_client_edge_health\"\n  }[1m])\n)\n",
+        "status": "OK",
+        "value": 0.0,
+        "raw_value": "0",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.354+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.391+00:00",
+        "query_duration_ms": 36.7,
+        "evaluation_time": "2026-11-17T16:44:56.407+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "dst": "http-workload-client.p0-app.svc.clusterset.local",
+              "probe": "http_workload_client_edge_health"
+            },
+            "raw_value": "0"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "client_timeout_rate",
+        "scope": "workload",
+        "cluster_id": null,
+        "workload_id": "client",
+        "template": "timeout_rate",
+        "source": "cloudprober",
+        "p0_type": "percent",
+        "unit": "percent_0_100",
+        "collection": "promql_scalar",
+        "required": true,
+        "query": "100 *\nsum by (probe, dst) (\n  rate(timeouts{\n    job=\"cloudprober\",\n    probe=\"http_workload_client_edge_health\"\n  }[1m])\n)\n/\nsum by (probe, dst) (\n  rate(total{\n    job=\"cloudprober\",\n    probe=\"http_workload_client_edge_health\"\n  }[1m])\n)\n",
+        "status": "OK",
+        "value": 0.0,
+        "raw_value": "0",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.357+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.370+00:00",
+        "query_duration_ms": 13.3,
+        "evaluation_time": "2026-11-17T16:44:56.386+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "dst": "http-workload-client.p0-app.svc.clusterset.local",
+              "probe": "http_workload_client_edge_health"
+            },
+            "raw_value": "0"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "client_service_cluster_ip",
+        "scope": "workload",
+        "cluster_id": null,
+        "workload_id": "client",
+        "template": "service_cluster_ip",
+        "source": "kube-state-metrics",
+        "p0_type": "string",
+        "unit": "text",
+        "collection": "promql_label",
+        "required": false,
+        "query": "kube_service_info{\n  job=\"p0-remote-kube-state-metrics\",\n  namespace=\"p0-app\",\n  service=\"http-workload-client\"\n}\n",
+        "status": "OK",
+        "value": "10.47.124.160",
+        "raw_value": "10.47.124.160",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.361+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.398+00:00",
+        "query_duration_ms": 37.1,
+        "evaluation_time": "2026-11-17T16:44:56.414+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "__name__": "kube_service_info",
+              "cluster": "edge",
+              "cluster_ip": "10.47.124.160",
+              "instance": "192.168.0.68:31091",
+              "job": "p0-remote-kube-state-metrics",
+              "namespace": "p0-app",
+              "role": "edge",
+              "service": "http-workload-client",
+              "uid": "062998af-bb3b-4eae-9c2f-a46909603ab9"
+            },
+            "raw_value": "1"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "client_pod_ip",
+        "scope": "workload",
+        "cluster_id": null,
+        "workload_id": "client",
+        "template": "pod_ip",
+        "source": "kube-state-metrics",
+        "p0_type": "string",
+        "unit": "text",
+        "collection": "promql_label",
+        "required": false,
+        "query": "kube_pod_info{\n  job=\"p0-remote-kube-state-metrics\",\n  namespace=\"p0-app\",\n  pod=~\"http-workload-client.*\"\n}\n* on(namespace, pod) group_left()\n(\n  kube_pod_status_ready{\n    job=\"p0-remote-kube-state-metrics\",\n    namespace=\"p0-app\",\n    pod=~\"http-workload-client.*\",\n    condition=\"true\"\n  } == 1\n)\n",
+        "status": "OK",
+        "value": "10.46.0.245",
+        "raw_value": "10.46.0.245",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.364+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.402+00:00",
+        "query_duration_ms": 37.8,
+        "evaluation_time": "2026-11-17T16:44:56.417+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "cluster": "edge",
+              "created_by_kind": "ReplicaSet",
+              "created_by_name": "http-workload-client-c6d6859dd",
+              "host_ip": "192.168.0.68",
+              "host_network": "false",
+              "instance": "192.168.0.68:31091",
+              "job": "p0-remote-kube-state-metrics",
+              "namespace": "p0-app",
+              "node": "edge",
+              "pod": "http-workload-client-c6d6859dd-h2s2h",
+              "pod_ip": "10.46.0.245",
+              "role": "edge",
+              "uid": "d63093eb-7906-4d13-b22b-d718dc49659f"
+            },
+            "raw_value": "1"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "client_throughput_probes_per_min",
+        "scope": "workload",
+        "cluster_id": null,
+        "workload_id": "client",
+        "template": "throughput_probes_per_min",
+        "source": "cloudprober",
+        "p0_type": "probes_per_minute",
+        "unit": "probes_per_minute",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "60 *\nsum by (probe, dst) (\n  rate(total{\n    job=\"cloudprober\",\n    probe=\"http_workload_client_edge_health\"\n  }[1m])\n)\n",
+        "status": "OK",
+        "value": 65.46644844517186,
+        "raw_value": "65.46644844517186",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.370+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.406+00:00",
+        "query_duration_ms": 36.2,
+        "evaluation_time": "2026-11-17T16:44:56.421+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "dst": "http-workload-client.p0-app.svc.clusterset.local",
+              "probe": "http_workload_client_edge_health"
+            },
+            "raw_value": "65.46644844517186"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "client_http_200_per_min",
+        "scope": "workload",
+        "cluster_id": null,
+        "workload_id": "client",
+        "template": "http_200_per_min",
+        "source": "cloudprober",
+        "p0_type": "responses_per_minute",
+        "unit": "responses_per_minute",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "60 *\nsum by (probe, dst) (\n  rate(resp_code{\n    job=\"cloudprober\",\n    probe=\"http_workload_client_edge_health\",\n    code=\"200\"\n  }[1m])\n)\n",
+        "status": "OK",
+        "value": 65.46644844517186,
+        "raw_value": "65.46644844517186",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.378+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.409+00:00",
+        "query_duration_ms": 31.6,
+        "evaluation_time": "2026-11-17T16:44:56.424+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "dst": "http-workload-client.p0-app.svc.clusterset.local",
+              "probe": "http_workload_client_edge_health"
+            },
+            "raw_value": "65.46644844517186"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "client_failures_per_min",
+        "scope": "workload",
+        "cluster_id": null,
+        "workload_id": "client",
+        "template": "failures_per_min",
+        "source": "cloudprober",
+        "p0_type": "failures_per_minute",
+        "unit": "failures_per_minute",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "60 *\nsum by (probe, dst) (\n  rate(failure{\n    job=\"cloudprober\",\n    probe=\"http_workload_client_edge_health\"\n  }[1m])\n)\n",
+        "status": "OK",
+        "value": 0.0,
+        "raw_value": "0",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.382+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.419+00:00",
+        "query_duration_ms": 37.2,
+        "evaluation_time": "2026-11-17T16:44:56.428+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "dst": "http-workload-client.p0-app.svc.clusterset.local",
+              "probe": "http_workload_client_edge_health"
+            },
+            "raw_value": "0"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "client_timeouts_per_min",
+        "scope": "workload",
+        "cluster_id": null,
+        "workload_id": "client",
+        "template": "timeouts_per_min",
+        "source": "cloudprober",
+        "p0_type": "timeouts_per_minute",
+        "unit": "timeouts_per_minute",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "60 *\nsum by (probe, dst) (\n  rate(timeouts{\n    job=\"cloudprober\",\n    probe=\"http_workload_client_edge_health\"\n  }[1m])\n)\n",
+        "status": "OK",
+        "value": 0.0,
+        "raw_value": "0",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.386+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.429+00:00",
+        "query_duration_ms": 43.8,
+        "evaluation_time": "2026-11-17T16:44:56.444+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "dst": "http-workload-client.p0-app.svc.clusterset.local",
+              "probe": "http_workload_client_edge_health"
+            },
+            "raw_value": "0"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "client_current_cluster",
+        "scope": "workload",
+        "cluster_id": null,
+        "workload_id": "client",
+        "template": "current_cluster",
+        "source": "kube-state-metrics",
+        "p0_type": "string",
+        "unit": "text",
+        "collection": "promql_label",
+        "required": true,
+        "query": "sum by (cluster) (\n  kube_pod_info{\n    job=\"p0-remote-kube-state-metrics\",\n    namespace=\"p0-app\",\n    pod=~\"http-workload-client.*\"\n  }\n)\n",
+        "status": "OK",
+        "value": "edge",
+        "raw_value": "edge",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.388+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.435+00:00",
+        "query_duration_ms": 47.4,
+        "evaluation_time": "2026-11-17T16:44:56.451+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "cluster": "edge"
+            },
+            "raw_value": "1"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "client_pod_status",
+        "scope": "workload",
+        "cluster_id": null,
+        "workload_id": "client",
+        "template": "pod_status",
+        "source": "kube-state-metrics",
+        "p0_type": "string",
+        "unit": "text",
+        "collection": "promql_label",
+        "required": true,
+        "query": "kube_pod_status_phase{\n  job=\"p0-remote-kube-state-metrics\",\n  namespace=\"p0-app\",\n  pod=~\"http-workload-client.*\",\n  phase=~\"Running|Pending|Failed|Succeeded|Unknown\"\n} == 1\n",
+        "status": "OK",
+        "value": "Running",
+        "raw_value": "Running",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.391+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.446+00:00",
+        "query_duration_ms": 55.1,
+        "evaluation_time": "2026-11-17T16:44:56.455+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "__name__": "kube_pod_status_phase",
+              "cluster": "edge",
+              "instance": "192.168.0.68:31091",
+              "job": "p0-remote-kube-state-metrics",
+              "namespace": "p0-app",
+              "phase": "Running",
+              "pod": "http-workload-client-c6d6859dd-h2s2h",
+              "role": "edge",
+              "uid": "d63093eb-7906-4d13-b22b-d718dc49659f"
+            },
+            "raw_value": "1"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "client_waiting_reason",
+        "scope": "workload",
+        "cluster_id": null,
+        "workload_id": "client",
+        "template": "waiting_reason",
+        "source": "kube-state-metrics",
+        "p0_type": "string",
+        "unit": "text",
+        "collection": "promql_label",
+        "required": false,
+        "query": "kube_pod_container_status_waiting_reason{\n  job=\"p0-remote-kube-state-metrics\",\n  namespace=\"p0-app\",\n  pod=~\"http-workload-client.*\"\n} == 1\n",
+        "status": "NO_DATA",
+        "value": null,
+        "raw_value": null,
+        "no_data_reason": "empty_result",
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.398+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.452+00:00",
+        "query_duration_ms": 53.3,
+        "evaluation_time": null,
+        "series_count": 0,
+        "series": [],
+        "series_truncated": false
+      },
+      {
+        "metric": "client_container_restart_count",
+        "scope": "workload",
+        "cluster_id": null,
+        "workload_id": "client",
+        "template": "container_restart_count",
+        "source": "kube-state-metrics",
+        "p0_type": "count",
+        "unit": "count",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "sum(\n  kube_pod_container_status_restarts_total{\n    job=\"p0-remote-kube-state-metrics\",\n    namespace=\"p0-app\",\n    pod=~\"http-workload-client.*\"\n  }\n)\n",
+        "status": "OK",
+        "value": 4.0,
+        "raw_value": "4",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.402+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.458+00:00",
+        "query_duration_ms": 56.6,
+        "evaluation_time": "2026-11-17T16:44:56.471+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "4"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "client_restart_rate_5m",
+        "scope": "workload",
+        "cluster_id": null,
+        "workload_id": "client",
+        "template": "restart_rate_5m",
+        "source": "kube-state-metrics",
+        "p0_type": "count",
+        "unit": "count",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "sum(\n  increase(kube_pod_container_status_restarts_total{\n    job=\"p0-remote-kube-state-metrics\",\n    namespace=\"p0-app\",\n    pod=~\"http-workload-client.*\"\n  }[5m])\n)\n",
+        "status": "OK",
+        "value": 0.0,
+        "raw_value": "0",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.406+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.476+00:00",
+        "query_duration_ms": 69.3,
+        "evaluation_time": "2026-11-17T16:44:56.491+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "0"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "client_pod_ready",
+        "scope": "workload",
+        "cluster_id": null,
+        "workload_id": "client",
+        "template": "pod_ready",
+        "source": "kube-state-metrics",
+        "p0_type": "boolean",
+        "unit": "boolean_0_1",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "max(\n  kube_pod_status_ready{\n    job=\"p0-remote-kube-state-metrics\",\n    namespace=\"p0-app\",\n    pod=~\"http-workload-client.*\",\n    condition=\"true\"\n  }\n)\n",
+        "status": "OK",
+        "value": 1.0,
+        "raw_value": "1",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.409+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.479+00:00",
+        "query_duration_ms": 69.4,
+        "evaluation_time": "2026-11-17T16:44:56.494+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "1"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "client_replica_count",
+        "scope": "workload",
+        "cluster_id": null,
+        "workload_id": "client",
+        "template": "replica_count",
+        "source": "kube-state-metrics",
+        "p0_type": "count",
+        "unit": "count",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "max(\n  kube_deployment_spec_replicas{\n    job=\"p0-remote-kube-state-metrics\",\n    namespace=\"p0-app\",\n    deployment=\"http-workload-client\"\n  }\n)\n",
+        "status": "OK",
+        "value": 1.0,
+        "raw_value": "1",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.419+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.482+00:00",
+        "query_duration_ms": 62.9,
+        "evaluation_time": "2026-11-17T16:44:56.497+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "1"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "client_ready_replicas",
+        "scope": "workload",
+        "cluster_id": null,
+        "workload_id": "client",
+        "template": "ready_replicas",
+        "source": "kube-state-metrics",
+        "p0_type": "count",
+        "unit": "count",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "max(\n  kube_deployment_status_replicas_ready{\n    job=\"p0-remote-kube-state-metrics\",\n    namespace=\"p0-app\",\n    deployment=\"http-workload-client\"\n  }\n)\n",
+        "status": "OK",
+        "value": 1.0,
+        "raw_value": "1",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.429+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.486+00:00",
+        "query_duration_ms": 56.8,
+        "evaluation_time": "2026-11-17T16:44:56.500+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "1"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "client_pod_cpu_usage_ratio",
+        "scope": "workload",
+        "cluster_id": null,
+        "workload_id": "client",
+        "template": "pod_cpu_usage_ratio",
+        "source": "kubelet/cAdvisor + kube-state-metrics",
+        "p0_type": "ratio",
+        "unit": "fraction_of_limit",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "sum(\n  rate(container_cpu_usage_seconds_total{\n    job=\"p0-remote-kubelet-cadvisor\",\n    namespace=\"p0-app\",\n    pod=~\"http-workload-client.*\",\n    container!=\"\",\n    container!=\"POD\"\n  }[1m])\n)\n/\nsum(\n  kube_pod_container_resource_limits{\n    job=\"p0-remote-kube-state-metrics\",\n    namespace=\"p0-app\",\n    pod=~\"http-workload-client.*\",\n    resource=\"cpu\"\n  }\n)\n",
+        "status": "OK",
+        "value": 0.02861793600724398,
+        "raw_value": "0.02861793600724398",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.435+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.490+00:00",
+        "query_duration_ms": 54.9,
+        "evaluation_time": "2026-11-17T16:44:56.505+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "0.02861793600724398"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "client_pod_memory_usage_ratio",
+        "scope": "workload",
+        "cluster_id": null,
+        "workload_id": "client",
+        "template": "pod_memory_usage_ratio",
+        "source": "kubelet/cAdvisor + kube-state-metrics",
+        "p0_type": "ratio",
+        "unit": "fraction_of_limit",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "sum(\n  container_memory_working_set_bytes{\n    job=\"p0-remote-kubelet-cadvisor\",\n    namespace=\"p0-app\",\n    pod=~\"http-workload-client.*\",\n    container!=\"\",\n    container!=\"POD\"\n  }\n  and on(namespace, pod)\n  kube_pod_container_resource_limits{\n    job=\"p0-remote-kube-state-metrics\",\n    namespace=\"p0-app\",\n    pod=~\"http-workload-client.*\",\n    resource=\"memory\"\n  }\n)\n/\nsum(\n  kube_pod_container_resource_limits{\n    job=\"p0-remote-kube-state-metrics\",\n    namespace=\"p0-app\",\n    pod=~\"http-workload-client.*\",\n    resource=\"memory\"\n  }\n)\n",
+        "status": "OK",
+        "value": 0.1857147216796875,
+        "raw_value": "0.1857147216796875",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.446+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.494+00:00",
+        "query_duration_ms": 47.8,
+        "evaluation_time": "2026-11-17T16:44:56.509+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "0.1857147216796875"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "client_pod_cpu_limit_mcores",
+        "scope": "workload",
+        "cluster_id": null,
+        "workload_id": "client",
+        "template": "pod_cpu_limit_mcores",
+        "source": "kube-state-metrics",
+        "p0_type": "millicores",
+        "unit": "millicores",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "max(\n  kube_pod_container_resource_limits{\n    job=\"p0-remote-kube-state-metrics\",\n    namespace=\"p0-app\",\n    pod=~\"http-workload-client.*\",\n    resource=\"cpu\"\n  }\n) * 1000\n",
+        "status": "OK",
+        "value": 250.0,
+        "raw_value": "250",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.452+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.512+00:00",
+        "query_duration_ms": 60.3,
+        "evaluation_time": "2026-11-17T16:44:56.527+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "250"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "client_pod_memory_limit_mib",
+        "scope": "workload",
+        "cluster_id": null,
+        "workload_id": "client",
+        "template": "pod_memory_limit_mib",
+        "source": "kube-state-metrics",
+        "p0_type": "MiB",
+        "unit": "mebibytes",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "max(\n  kube_pod_container_resource_limits{\n    job=\"p0-remote-kube-state-metrics\",\n    namespace=\"p0-app\",\n    pod=~\"http-workload-client.*\",\n    resource=\"memory\"\n  }\n) / 1024 / 1024\n",
+        "status": "OK",
+        "value": 256.0,
+        "raw_value": "256",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.458+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.524+00:00",
+        "query_duration_ms": 65.2,
+        "evaluation_time": "2026-11-17T16:44:56.534+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "256"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "client_pod_cpu_mcores",
+        "scope": "workload",
+        "cluster_id": null,
+        "workload_id": "client",
+        "template": "pod_cpu_mcores",
+        "source": "kubelet/cAdvisor",
+        "p0_type": "millicores",
+        "unit": "millicores",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "sum(\n  rate(container_cpu_usage_seconds_total{\n    job=\"p0-remote-kubelet-cadvisor\",\n    namespace=\"p0-app\",\n    pod=~\"http-workload-client.*\",\n    container!=\"\",\n    container!=\"POD\"\n  }[1m])\n) * 1000\n",
+        "status": "OK",
+        "value": 7.154484001810995,
+        "raw_value": "7.154484001810995",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.476+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.527+00:00",
+        "query_duration_ms": 50.8,
+        "evaluation_time": "2026-11-17T16:44:56.542+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "7.154484001810995"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "client_pod_memory_mib",
+        "scope": "workload",
+        "cluster_id": null,
+        "workload_id": "client",
+        "template": "pod_memory_mib",
+        "source": "kubelet/cAdvisor",
+        "p0_type": "MiB",
+        "unit": "mebibytes",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "sum(\n  container_memory_working_set_bytes{\n    job=\"p0-remote-kubelet-cadvisor\",\n    namespace=\"p0-app\",\n    pod=~\"http-workload-client.*\",\n    container!=\"\",\n    container!=\"POD\"\n  }\n) / 1024 / 1024\n",
+        "status": "OK",
+        "value": 47.54296875,
+        "raw_value": "47.54296875",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.479+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.530+00:00",
+        "query_duration_ms": 51.1,
+        "evaluation_time": "2026-11-17T16:44:56.545+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "47.54296875"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "client_power_watts",
+        "scope": "workload",
+        "cluster_id": null,
+        "workload_id": "client",
+        "template": "power_watts",
+        "source": "kepler",
+        "p0_type": "watts",
+        "unit": "watts",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "sum(\n  rate(kepler_container_package_joules_total{\n    job=\"p0-kepler\",\n    container_namespace=\"p0-app\",\n    container_name=\"http-workload-client\"\n  }[1m])\n)\n",
+        "status": "OK",
+        "value": 0.926389228342651,
+        "raw_value": "0.926389228342651",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.482+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.535+00:00",
+        "query_duration_ms": 53.0,
+        "evaluation_time": "2026-11-17T16:44:56.548+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "0.926389228342651"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "client_energy_joules_window",
+        "scope": "workload",
+        "cluster_id": null,
+        "workload_id": "client",
+        "template": "energy_joules_window",
+        "source": "kepler",
+        "p0_type": "joules",
+        "unit": "joules",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "sum(\n  increase(kepler_container_package_joules_total{\n    job=\"p0-kepler\",\n    container_namespace=\"p0-app\",\n    container_name=\"http-workload-client\"\n  }[5m])\n)\n",
+        "status": "OK",
+        "value": 280.43311216918016,
+        "raw_value": "280.43311216918016",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.486+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.540+00:00",
+        "query_duration_ms": 54.0,
+        "evaluation_time": "2026-11-17T16:44:56.555+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "280.43311216918016"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "target_latency_ms",
+        "scope": "workload",
+        "cluster_id": null,
+        "workload_id": "target",
+        "template": "latency_ms",
+        "source": "cloudprober",
+        "p0_type": "milliseconds",
+        "unit": "milliseconds",
+        "collection": "promql_scalar",
+        "required": true,
+        "query": "(\n  sum by (probe, dst) (\n    rate(latency{\n      job=\"cloudprober\",\n      probe=\"http_workload_target_fog_health\"\n    }[1m])\n  )\n  /\n  sum by (probe, dst) (\n    rate(success{\n      job=\"cloudprober\",\n      probe=\"http_workload_target_fog_health\"\n    }[1m])\n  )\n) / 1000\n",
+        "status": "OK",
+        "value": 82.55637348340353,
+        "raw_value": "82.55637348340353",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.490+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.503+00:00",
+        "query_duration_ms": 12.6,
+        "evaluation_time": "2026-11-17T16:44:56.517+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "dst": "http-workload-target.p0-app.svc.clusterset.local",
+              "probe": "http_workload_target_fog_health"
+            },
+            "raw_value": "82.55637348340353"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "target_success_rate",
+        "scope": "workload",
+        "cluster_id": null,
+        "workload_id": "target",
+        "template": "success_rate",
+        "source": "cloudprober",
+        "p0_type": "percent",
+        "unit": "percent_0_100",
+        "collection": "promql_scalar",
+        "required": true,
+        "query": "100 *\nsum by (probe, dst) (\n  rate(success{\n    job=\"cloudprober\",\n    probe=\"http_workload_target_fog_health\"\n  }[1m])\n)\n/\nsum by (probe, dst) (\n  rate(total{\n    job=\"cloudprober\",\n    probe=\"http_workload_target_fog_health\"\n  }[1m])\n)\n",
+        "status": "OK",
+        "value": 100.0,
+        "raw_value": "100",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.494+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.550+00:00",
+        "query_duration_ms": 55.8,
+        "evaluation_time": "2026-11-17T16:44:56.564+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "dst": "http-workload-target.p0-app.svc.clusterset.local",
+              "probe": "http_workload_target_fog_health"
+            },
+            "raw_value": "100"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "target_error_rate",
+        "scope": "workload",
+        "cluster_id": null,
+        "workload_id": "target",
+        "template": "error_rate",
+        "source": "cloudprober",
+        "p0_type": "percent",
+        "unit": "percent_0_100",
+        "collection": "promql_scalar",
+        "required": true,
+        "query": "100 *\nsum by (probe, dst) (\n  rate(failure{\n    job=\"cloudprober\",\n    probe=\"http_workload_target_fog_health\"\n  }[1m])\n)\n/\nsum by (probe, dst) (\n  rate(total{\n    job=\"cloudprober\",\n    probe=\"http_workload_target_fog_health\"\n  }[1m])\n)\n",
+        "status": "OK",
+        "value": 0.0,
+        "raw_value": "0",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.503+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.552+00:00",
+        "query_duration_ms": 49.6,
+        "evaluation_time": "2026-11-17T16:44:56.568+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "dst": "http-workload-target.p0-app.svc.clusterset.local",
+              "probe": "http_workload_target_fog_health"
+            },
+            "raw_value": "0"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "target_timeout_rate",
+        "scope": "workload",
+        "cluster_id": null,
+        "workload_id": "target",
+        "template": "timeout_rate",
+        "source": "cloudprober",
+        "p0_type": "percent",
+        "unit": "percent_0_100",
+        "collection": "promql_scalar",
+        "required": true,
+        "query": "100 *\nsum by (probe, dst) (\n  rate(timeouts{\n    job=\"cloudprober\",\n    probe=\"http_workload_target_fog_health\"\n  }[1m])\n)\n/\nsum by (probe, dst) (\n  rate(total{\n    job=\"cloudprober\",\n    probe=\"http_workload_target_fog_health\"\n  }[1m])\n)\n",
+        "status": "OK",
+        "value": 0.0,
+        "raw_value": "0",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.512+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.556+00:00",
+        "query_duration_ms": 44.1,
+        "evaluation_time": "2026-11-17T16:44:56.571+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "dst": "http-workload-target.p0-app.svc.clusterset.local",
+              "probe": "http_workload_target_fog_health"
+            },
+            "raw_value": "0"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "target_service_cluster_ip",
+        "scope": "workload",
+        "cluster_id": null,
+        "workload_id": "target",
+        "template": "service_cluster_ip",
+        "source": "kube-state-metrics",
+        "p0_type": "string",
+        "unit": "text",
+        "collection": "promql_label",
+        "required": false,
+        "query": "kube_service_info{\n  job=\"p0-remote-kube-state-metrics\",\n  namespace=\"p0-app\",\n  service=\"http-workload-target\"\n}\n",
+        "status": "OK",
+        "value": "10.45.182.238",
+        "raw_value": "10.45.182.238",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.524+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.559+00:00",
+        "query_duration_ms": 35.4,
+        "evaluation_time": "2026-11-17T16:44:56.575+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "__name__": "kube_service_info",
+              "cluster": "fog",
+              "cluster_ip": "10.45.182.238",
+              "instance": "192.168.0.67:31091",
+              "job": "p0-remote-kube-state-metrics",
+              "namespace": "p0-app",
+              "role": "fog",
+              "service": "http-workload-target",
+              "uid": "13d0f215-8aac-4317-8825-1dfd8b310100"
+            },
+            "raw_value": "1"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "target_pod_ip",
+        "scope": "workload",
+        "cluster_id": null,
+        "workload_id": "target",
+        "template": "pod_ip",
+        "source": "kube-state-metrics",
+        "p0_type": "string",
+        "unit": "text",
+        "collection": "promql_label",
+        "required": false,
+        "query": "kube_pod_info{\n  job=\"p0-remote-kube-state-metrics\",\n  namespace=\"p0-app\",\n  pod=~\"http-workload-target.*\"\n}\n* on(namespace, pod) group_left()\n(\n  kube_pod_status_ready{\n    job=\"p0-remote-kube-state-metrics\",\n    namespace=\"p0-app\",\n    pod=~\"http-workload-target.*\",\n    condition=\"true\"\n  } == 1\n)\n",
+        "status": "OK",
+        "value": "10.44.0.62",
+        "raw_value": "10.44.0.62",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.527+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.566+00:00",
+        "query_duration_ms": 39.2,
+        "evaluation_time": "2026-11-17T16:44:56.577+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "cluster": "fog",
+              "created_by_kind": "ReplicaSet",
+              "created_by_name": "http-workload-target-755bdd4cf4",
+              "host_ip": "192.168.0.67",
+              "host_network": "false",
+              "instance": "192.168.0.67:31091",
+              "job": "p0-remote-kube-state-metrics",
+              "namespace": "p0-app",
+              "node": "fog",
+              "pod": "http-workload-target-755bdd4cf4-6c5xv",
+              "pod_ip": "10.44.0.62",
+              "role": "fog",
+              "uid": "1374ae7b-c7e0-4cfc-b060-a51c56f5fd12"
+            },
+            "raw_value": "1"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "target_throughput_probes_per_min",
+        "scope": "workload",
+        "cluster_id": null,
+        "workload_id": "target",
+        "template": "throughput_probes_per_min",
+        "source": "cloudprober",
+        "p0_type": "probes_per_minute",
+        "unit": "probes_per_minute",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "60 *\nsum by (probe, dst) (\n  rate(total{\n    job=\"cloudprober\",\n    probe=\"http_workload_target_fog_health\"\n  }[1m])\n)\n",
+        "status": "OK",
+        "value": 65.46644844517185,
+        "raw_value": "65.46644844517185",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.530+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.578+00:00",
+        "query_duration_ms": 47.6,
+        "evaluation_time": "2026-11-17T16:44:56.590+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "dst": "http-workload-target.p0-app.svc.clusterset.local",
+              "probe": "http_workload_target_fog_health"
+            },
+            "raw_value": "65.46644844517185"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "target_http_200_per_min",
+        "scope": "workload",
+        "cluster_id": null,
+        "workload_id": "target",
+        "template": "http_200_per_min",
+        "source": "cloudprober",
+        "p0_type": "responses_per_minute",
+        "unit": "responses_per_minute",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "60 *\nsum by (probe, dst) (\n  rate(resp_code{\n    job=\"cloudprober\",\n    probe=\"http_workload_target_fog_health\",\n    code=\"200\"\n  }[1m])\n)\n",
+        "status": "OK",
+        "value": 65.46644844517185,
+        "raw_value": "65.46644844517185",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.535+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.581+00:00",
+        "query_duration_ms": 46.0,
+        "evaluation_time": "2026-11-17T16:44:56.597+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "dst": "http-workload-target.p0-app.svc.clusterset.local",
+              "probe": "http_workload_target_fog_health"
+            },
+            "raw_value": "65.46644844517185"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "target_failures_per_min",
+        "scope": "workload",
+        "cluster_id": null,
+        "workload_id": "target",
+        "template": "failures_per_min",
+        "source": "cloudprober",
+        "p0_type": "failures_per_minute",
+        "unit": "failures_per_minute",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "60 *\nsum by (probe, dst) (\n  rate(failure{\n    job=\"cloudprober\",\n    probe=\"http_workload_target_fog_health\"\n  }[1m])\n)\n",
+        "status": "OK",
+        "value": 0.0,
+        "raw_value": "0",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.540+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.584+00:00",
+        "query_duration_ms": 43.6,
+        "evaluation_time": "2026-11-17T16:44:56.600+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "dst": "http-workload-target.p0-app.svc.clusterset.local",
+              "probe": "http_workload_target_fog_health"
+            },
+            "raw_value": "0"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "target_timeouts_per_min",
+        "scope": "workload",
+        "cluster_id": null,
+        "workload_id": "target",
+        "template": "timeouts_per_min",
+        "source": "cloudprober",
+        "p0_type": "timeouts_per_minute",
+        "unit": "timeouts_per_minute",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "60 *\nsum by (probe, dst) (\n  rate(timeouts{\n    job=\"cloudprober\",\n    probe=\"http_workload_target_fog_health\"\n  }[1m])\n)\n",
+        "status": "OK",
+        "value": 0.0,
+        "raw_value": "0",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.550+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.587+00:00",
+        "query_duration_ms": 37.7,
+        "evaluation_time": "2026-11-17T16:44:56.603+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "dst": "http-workload-target.p0-app.svc.clusterset.local",
+              "probe": "http_workload_target_fog_health"
+            },
+            "raw_value": "0"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "target_current_cluster",
+        "scope": "workload",
+        "cluster_id": null,
+        "workload_id": "target",
+        "template": "current_cluster",
+        "source": "kube-state-metrics",
+        "p0_type": "string",
+        "unit": "text",
+        "collection": "promql_label",
+        "required": true,
+        "query": "sum by (cluster) (\n  kube_pod_info{\n    job=\"p0-remote-kube-state-metrics\",\n    namespace=\"p0-app\",\n    pod=~\"http-workload-target.*\"\n  }\n)\n",
+        "status": "OK",
+        "value": "fog",
+        "raw_value": "fog",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.552+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.590+00:00",
+        "query_duration_ms": 37.4,
+        "evaluation_time": "2026-11-17T16:44:56.606+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "cluster": "fog"
+            },
+            "raw_value": "1"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "target_pod_status",
+        "scope": "workload",
+        "cluster_id": null,
+        "workload_id": "target",
+        "template": "pod_status",
+        "source": "kube-state-metrics",
+        "p0_type": "string",
+        "unit": "text",
+        "collection": "promql_label",
+        "required": true,
+        "query": "kube_pod_status_phase{\n  job=\"p0-remote-kube-state-metrics\",\n  namespace=\"p0-app\",\n  pod=~\"http-workload-target.*\",\n  phase=~\"Running|Pending|Failed|Succeeded|Unknown\"\n} == 1\n",
+        "status": "OK",
+        "value": "Running",
+        "raw_value": "Running",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.556+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.571+00:00",
+        "query_duration_ms": 15.0,
+        "evaluation_time": "2026-11-17T16:44:56.587+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {
+              "__name__": "kube_pod_status_phase",
+              "cluster": "fog",
+              "instance": "192.168.0.67:31091",
+              "job": "p0-remote-kube-state-metrics",
+              "namespace": "p0-app",
+              "phase": "Running",
+              "pod": "http-workload-target-755bdd4cf4-6c5xv",
+              "role": "fog",
+              "uid": "1374ae7b-c7e0-4cfc-b060-a51c56f5fd12"
+            },
+            "raw_value": "1"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "target_waiting_reason",
+        "scope": "workload",
+        "cluster_id": null,
+        "workload_id": "target",
+        "template": "waiting_reason",
+        "source": "kube-state-metrics",
+        "p0_type": "string",
+        "unit": "text",
+        "collection": "promql_label",
+        "required": false,
+        "query": "kube_pod_container_status_waiting_reason{\n  job=\"p0-remote-kube-state-metrics\",\n  namespace=\"p0-app\",\n  pod=~\"http-workload-target.*\"\n} == 1\n",
+        "status": "NO_DATA",
+        "value": null,
+        "raw_value": null,
+        "no_data_reason": "empty_result",
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.559+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.597+00:00",
+        "query_duration_ms": 38.3,
+        "evaluation_time": null,
+        "series_count": 0,
+        "series": [],
+        "series_truncated": false
+      },
+      {
+        "metric": "target_container_restart_count",
+        "scope": "workload",
+        "cluster_id": null,
+        "workload_id": "target",
+        "template": "container_restart_count",
+        "source": "kube-state-metrics",
+        "p0_type": "count",
+        "unit": "count",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "sum(\n  kube_pod_container_status_restarts_total{\n    job=\"p0-remote-kube-state-metrics\",\n    namespace=\"p0-app\",\n    pod=~\"http-workload-target.*\"\n  }\n)\n",
+        "status": "OK",
+        "value": 2.0,
+        "raw_value": "2",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.566+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.601+00:00",
+        "query_duration_ms": 35.3,
+        "evaluation_time": "2026-11-17T16:44:56.616+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "2"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "target_restart_rate_5m",
+        "scope": "workload",
+        "cluster_id": null,
+        "workload_id": "target",
+        "template": "restart_rate_5m",
+        "source": "kube-state-metrics",
+        "p0_type": "count",
+        "unit": "count",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "sum(\n  increase(kube_pod_container_status_restarts_total{\n    job=\"p0-remote-kube-state-metrics\",\n    namespace=\"p0-app\",\n    pod=~\"http-workload-target.*\"\n  }[5m])\n)\n",
+        "status": "OK",
+        "value": 0.0,
+        "raw_value": "0",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.571+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.602+00:00",
+        "query_duration_ms": 31.2,
+        "evaluation_time": "2026-11-17T16:44:56.619+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "0"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "target_pod_ready",
+        "scope": "workload",
+        "cluster_id": null,
+        "workload_id": "target",
+        "template": "pod_ready",
+        "source": "kube-state-metrics",
+        "p0_type": "boolean",
+        "unit": "boolean_0_1",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "max(\n  kube_pod_status_ready{\n    job=\"p0-remote-kube-state-metrics\",\n    namespace=\"p0-app\",\n    pod=~\"http-workload-target.*\",\n    condition=\"true\"\n  }\n)\n",
+        "status": "OK",
+        "value": 1.0,
+        "raw_value": "1",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.578+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.604+00:00",
+        "query_duration_ms": 26.7,
+        "evaluation_time": "2026-11-17T16:44:56.622+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "1"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "target_replica_count",
+        "scope": "workload",
+        "cluster_id": null,
+        "workload_id": "target",
+        "template": "replica_count",
+        "source": "kube-state-metrics",
+        "p0_type": "count",
+        "unit": "count",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "max(\n  kube_deployment_spec_replicas{\n    job=\"p0-remote-kube-state-metrics\",\n    namespace=\"p0-app\",\n    deployment=\"http-workload-target\"\n  }\n)\n",
+        "status": "OK",
+        "value": 1.0,
+        "raw_value": "1",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.581+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.593+00:00",
+        "query_duration_ms": 12.1,
+        "evaluation_time": "2026-11-17T16:44:56.610+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "1"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "target_ready_replicas",
+        "scope": "workload",
+        "cluster_id": null,
+        "workload_id": "target",
+        "template": "ready_replicas",
+        "source": "kube-state-metrics",
+        "p0_type": "count",
+        "unit": "count",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "max(\n  kube_deployment_status_replicas_ready{\n    job=\"p0-remote-kube-state-metrics\",\n    namespace=\"p0-app\",\n    deployment=\"http-workload-target\"\n  }\n)\n",
+        "status": "OK",
+        "value": 1.0,
+        "raw_value": "1",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.584+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.608+00:00",
+        "query_duration_ms": 24.2,
+        "evaluation_time": "2026-11-17T16:44:56.624+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "1"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "target_pod_cpu_usage_ratio",
+        "scope": "workload",
+        "cluster_id": null,
+        "workload_id": "target",
+        "template": "pod_cpu_usage_ratio",
+        "source": "kubelet/cAdvisor + kube-state-metrics",
+        "p0_type": "ratio",
+        "unit": "fraction_of_limit",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "sum(\n  rate(container_cpu_usage_seconds_total{\n    job=\"p0-remote-kubelet-cadvisor\",\n    namespace=\"p0-app\",\n    pod=~\"http-workload-target.*\",\n    container!=\"\",\n    container!=\"POD\"\n  }[1m])\n)\n/\nsum(\n  kube_pod_container_resource_limits{\n    job=\"p0-remote-kube-state-metrics\",\n    namespace=\"p0-app\",\n    pod=~\"http-workload-target.*\",\n    resource=\"cpu\"\n  }\n)\n",
+        "status": "OK",
+        "value": 0.02171382923761494,
+        "raw_value": "0.02171382923761494",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.587+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.614+00:00",
+        "query_duration_ms": 27.0,
+        "evaluation_time": "2026-11-17T16:44:56.631+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "0.02171382923761494"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "target_pod_memory_usage_ratio",
+        "scope": "workload",
+        "cluster_id": null,
+        "workload_id": "target",
+        "template": "pod_memory_usage_ratio",
+        "source": "kubelet/cAdvisor + kube-state-metrics",
+        "p0_type": "ratio",
+        "unit": "fraction_of_limit",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "sum(\n  container_memory_working_set_bytes{\n    job=\"p0-remote-kubelet-cadvisor\",\n    namespace=\"p0-app\",\n    pod=~\"http-workload-target.*\",\n    container!=\"\",\n    container!=\"POD\"\n  }\n  and on(namespace, pod)\n  kube_pod_container_resource_limits{\n    job=\"p0-remote-kube-state-metrics\",\n    namespace=\"p0-app\",\n    pod=~\"http-workload-target.*\",\n    resource=\"memory\"\n  }\n)\n/\nsum(\n  kube_pod_container_resource_limits{\n    job=\"p0-remote-kube-state-metrics\",\n    namespace=\"p0-app\",\n    pod=~\"http-workload-target.*\",\n    resource=\"memory\"\n  }\n)\n",
+        "status": "OK",
+        "value": 0.52236328125,
+        "raw_value": "0.52236328125",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.590+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.617+00:00",
+        "query_duration_ms": 27.5,
+        "evaluation_time": "2026-11-17T16:44:56.633+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "0.52236328125"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "target_pod_cpu_limit_mcores",
+        "scope": "workload",
+        "cluster_id": null,
+        "workload_id": "target",
+        "template": "pod_cpu_limit_mcores",
+        "source": "kube-state-metrics",
+        "p0_type": "millicores",
+        "unit": "millicores",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "max(\n  kube_pod_container_resource_limits{\n    job=\"p0-remote-kube-state-metrics\",\n    namespace=\"p0-app\",\n    pod=~\"http-workload-target.*\",\n    resource=\"cpu\"\n  }\n) * 1000\n",
+        "status": "OK",
+        "value": 320.0,
+        "raw_value": "320",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.593+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.620+00:00",
+        "query_duration_ms": 26.6,
+        "evaluation_time": "2026-11-17T16:44:56.636+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "320"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "target_pod_memory_limit_mib",
+        "scope": "workload",
+        "cluster_id": null,
+        "workload_id": "target",
+        "template": "pod_memory_limit_mib",
+        "source": "kube-state-metrics",
+        "p0_type": "MiB",
+        "unit": "mebibytes",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "max(\n  kube_pod_container_resource_limits{\n    job=\"p0-remote-kube-state-metrics\",\n    namespace=\"p0-app\",\n    pod=~\"http-workload-target.*\",\n    resource=\"memory\"\n  }\n) / 1024 / 1024\n",
+        "status": "OK",
+        "value": 80.0,
+        "raw_value": "80",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.597+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.622+00:00",
+        "query_duration_ms": 25.2,
+        "evaluation_time": "2026-11-17T16:44:56.639+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "80"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "target_pod_cpu_mcores",
+        "scope": "workload",
+        "cluster_id": null,
+        "workload_id": "target",
+        "template": "pod_cpu_mcores",
+        "source": "kubelet/cAdvisor",
+        "p0_type": "millicores",
+        "unit": "millicores",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "sum(\n  rate(container_cpu_usage_seconds_total{\n    job=\"p0-remote-kubelet-cadvisor\",\n    namespace=\"p0-app\",\n    pod=~\"http-workload-target.*\",\n    container!=\"\",\n    container!=\"POD\"\n  }[1m])\n) * 1000\n",
+        "status": "OK",
+        "value": 6.94842535603678,
+        "raw_value": "6.94842535603678",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.601+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.626+00:00",
+        "query_duration_ms": 24.8,
+        "evaluation_time": "2026-11-17T16:44:56.642+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "6.94842535603678"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "target_pod_memory_mib",
+        "scope": "workload",
+        "cluster_id": null,
+        "workload_id": "target",
+        "template": "pod_memory_mib",
+        "source": "kubelet/cAdvisor",
+        "p0_type": "MiB",
+        "unit": "mebibytes",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "sum(\n  container_memory_working_set_bytes{\n    job=\"p0-remote-kubelet-cadvisor\",\n    namespace=\"p0-app\",\n    pod=~\"http-workload-target.*\",\n    container!=\"\",\n    container!=\"POD\"\n  }\n) / 1024 / 1024\n",
+        "status": "OK",
+        "value": 41.7890625,
+        "raw_value": "41.7890625",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.602+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.612+00:00",
+        "query_duration_ms": 9.5,
+        "evaluation_time": "2026-11-17T16:44:56.628+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "41.7890625"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "target_power_watts",
+        "scope": "workload",
+        "cluster_id": null,
+        "workload_id": "target",
+        "template": "power_watts",
+        "source": "kepler",
+        "p0_type": "watts",
+        "unit": "watts",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "sum(\n  rate(kepler_container_package_joules_total{\n    job=\"p0-kepler\",\n    container_namespace=\"p0-app\",\n    container_name=\"http-workload-target\"\n  }[1m])\n)\n",
+        "status": "OK",
+        "value": 0.7451999999996688,
+        "raw_value": "0.7451999999996688",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.604+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.709+00:00",
+        "query_duration_ms": 105.0,
+        "evaluation_time": "2026-11-17T16:44:56.665+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "0.7451999999996688"
+          }
+        ],
+        "series_truncated": false
+      },
+      {
+        "metric": "target_energy_joules_window",
+        "scope": "workload",
+        "cluster_id": null,
+        "workload_id": "target",
+        "template": "energy_joules_window",
+        "source": "kepler",
+        "p0_type": "joules",
+        "unit": "joules",
+        "collection": "promql_scalar",
+        "required": false,
+        "query": "sum(\n  increase(kepler_container_package_joules_total{\n    job=\"p0-kepler\",\n    container_namespace=\"p0-app\",\n    container_name=\"http-workload-target\"\n  }[5m])\n)\n",
+        "status": "OK",
+        "value": 238.56947368421393,
+        "raw_value": "238.56947368421393",
+        "no_data_reason": null,
+        "error": null,
+        "query_started_at": "2026-11-17T16:44:56.608+00:00",
+        "query_finished_at": "2026-11-17T16:44:56.675+00:00",
+        "query_duration_ms": 66.7,
+        "evaluation_time": "2026-11-17T16:44:56.648+00:00",
+        "series_count": 1,
+        "series": [
+          {
+            "labels": {},
+            "raw_value": "238.56947368421393"
+          }
+        ],
+        "series_truncated": false
+      }
+    ],
+    "derived_metrics": [
+      {
+        "name": "client_request_loss_rate",
+        "scope": "workload",
+        "workload_id": "client",
+        "definition_source": "metrics.yaml derived_metric_templates.request_loss_rate",
+        "formula": "client_error_rate + client_timeout_rate",
+        "inputs": [
+          {
+            "metric": "client_error_rate",
+            "status": "OK"
+          },
+          {
+            "metric": "client_timeout_rate",
+            "status": "OK"
+          }
+        ],
+        "status": "OK",
+        "value": 0.0,
+        "unit": "percent_0_100",
+        "missing_inputs": []
+      },
+      {
+        "name": "client_request_loss_per_min",
+        "scope": "workload",
+        "workload_id": "client",
+        "definition_source": "metrics.yaml derived_metric_templates.request_loss_per_min",
+        "formula": "client_failures_per_min + client_timeouts_per_min",
+        "inputs": [
+          {
+            "metric": "client_failures_per_min",
+            "status": "OK"
+          },
+          {
+            "metric": "client_timeouts_per_min",
+            "status": "OK"
+          }
+        ],
+        "status": "OK",
+        "value": 0.0,
+        "unit": "requests_per_minute",
+        "missing_inputs": []
+      },
+      {
+        "name": "target_request_loss_rate",
+        "scope": "workload",
+        "workload_id": "target",
+        "definition_source": "metrics.yaml derived_metric_templates.request_loss_rate",
+        "formula": "target_error_rate + target_timeout_rate",
+        "inputs": [
+          {
+            "metric": "target_error_rate",
+            "status": "OK"
+          },
+          {
+            "metric": "target_timeout_rate",
+            "status": "OK"
+          }
+        ],
+        "status": "OK",
+        "value": 0.0,
+        "unit": "percent_0_100",
+        "missing_inputs": []
+      },
+      {
+        "name": "target_request_loss_per_min",
+        "scope": "workload",
+        "workload_id": "target",
+        "definition_source": "metrics.yaml derived_metric_templates.request_loss_per_min",
+        "formula": "target_failures_per_min + target_timeouts_per_min",
+        "inputs": [
+          {
+            "metric": "target_failures_per_min",
+            "status": "OK"
+          },
+          {
+            "metric": "target_timeouts_per_min",
+            "status": "OK"
+          }
+        ],
+        "status": "OK",
+        "value": 0.0,
+        "unit": "requests_per_minute",
+        "missing_inputs": []
+      }
+    ]
+  },
+  "topology": {
+    "status": "OK",
+    "current_placements": {
+      "client": {
+        "status": "OK",
+        "cluster_id": "edge",
+        "evidence_metric": "client_current_cluster",
+        "evaluation_time": "2026-11-17T16:44:56.451+00:00"
+      },
+      "target": {
+        "status": "OK",
+        "cluster_id": "fog",
+        "evidence_metric": "target_current_cluster",
+        "evaluation_time": "2026-11-17T16:44:56.606+00:00"
+      }
+    }
+  },
+  "additional_sources": {
+    "action_history": {
+      "status": "NOT_COLLECTED",
+      "items": []
+    },
+    "previous_placements": {
+      "status": "NOT_COLLECTED",
+      "items": []
+    },
+    "live_configuration": {
+      "status": "NOT_COLLECTED",
+      "items": []
+    },
+    "direct_http_probes": {
+      "status": "NOT_COLLECTED",
+      "items": []
+    },
+    "dns_checks": {
+      "status": "NOT_COLLECTED",
+      "items": []
+    },
+    "direct_connectivity": {
+      "status": "NOT_COLLECTED",
+      "items": []
+    }
+  },
+  "excluded_from_xk": [
+    "activated_rules_and_rule_decisions",
+    "arbitration_internal_state",
+    "guardrail_internal_state",
+    "effective_hysteresis_cooldowns_locks_and_authorizations"
+  ],
+  "storage": {
+    "relative_path": "xk/2026-11-17/20261117T164455.680Z_89cc58c3.json"
+  }
+}
