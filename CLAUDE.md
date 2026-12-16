@@ -200,10 +200,10 @@ nada, solo llegan a proponer reiniciar: el resto de su escalera exige un reinici
 /usr/bin/python3 herramientas/evaluar_reglas.py --todos    # o s2, o s2/run_007. Nunca con una campaña en marcha
 ```
 
-| «Hay problema» en las mismas preguntas (276 runs) | Claude | Reglas adaptadas | Reglas tal cual |
+| «Hay problema» en las mismas preguntas (287 runs) | Claude | Reglas adaptadas | Reglas tal cual |
 |---|---|---|---|
-| Sistema sano: son **falsas alarmas** | 5 % | 22 % | 73 % |
-| Avería activa: es **detección** | 82 % | 62 % | 96 % |
+| Sistema sano: son **falsas alarmas** | 5 % | 21 % | 70 % |
+| Avería activa: es **detección** | 83 % | 63 % | 96 % |
 
 Es detección, no acierto: en s54 y s57, por ejemplo, lo correcto es «sin problema».
 
@@ -440,12 +440,11 @@ Estado de cada pregunta: `COMPLETADA`, `TIMEOUT`, `FORMATO_INVALIDO` o `ERROR`.
 
 ## 11. Dónde estamos y qué falta
 
-### Campaña en curso
+### Última campaña
 
-> **Campaña en curso, resultados pendientes:** s48, s49, s51 y s50, 3 runs de cada una, solo Claude Code. Lanzada el
-> 16-12-2026 a las 08:08 de Madrid (07:08 UTC); fin previsto hacia las 10:50. s48 ya terminó bien (runs 004–006, sin
-> analizar). Al acabar: mirar los diarios de s49, s50 y s51, y actualizar esta línea, la tabla de abajo, las fichas y
-> la bitácora.
+**No hay ninguna en marcha.** La campaña larga (s43–s51 y s53–s57, 3 runs de cada una, solo Claude Code) acabó el
+16-12-2026 a las 14:42 de Madrid. Quedan 3 runs válidos de cada avería, menos la s51, con 2: el otro se perdió por un fallo
+de métricas de cloud, ajeno a la avería. Con los anteriores, la s51 tiene 4.
 
 ### Resultados
 
@@ -463,8 +462,8 @@ avería tal como está hoy («acierta» = da con la causa):
 | 26–33 (versión) | 5 cada una; la 31, 6 | Acierta, menos en la 27: muchas veces no mira los clients |
 | 34, 37–39 (proceso) | 3 cada una; la 38, 3 + 3 | Recrea el pod. En 38 y 39 ve el rastro |
 | 40–42 (externas) | 5 cada una | Acierta |
-| 43–49 (red) | 5 cada una; la 49, 2 | Acierta en 43, 44 y 47. En 45 y 46 su arreglo no quitaría la causa. Sin objetivo de latencia en el prompt vio la 48 0 de 6 veces y la 49, 3 de 6; con él, la 48 3 de 3, y la 49 está en curso |
-| 50–52 (nodo y monitorización) | 2 · 2 · 5 | Acierta en 50 y 51. La 52 la ve 2 de 5 veces |
+| 43–49 (red) | 5 cada una | Acierta en 43, 44 y 47. En 45 y 46 su arreglo no quitaría la causa. Sin objetivo de latencia en el prompt vio la 48 0 de 6 veces y la 49, 3 de 6; con él, 9 de 9 las dos |
+| 50–52 (nodo y monitorización) | 5 · 4 · 5 | Acierta en 50 y 51. La 52 la ve 2 de 5 veces |
 | 53–57 (energía) | 3 cada una, con el prompt actual | Acierta las cinco en t300 |
 
 Detalle por avería, fechas y runs que no se usan: [BITACORA.md](BITACORA.md#qué-ha-respondido-claude).
@@ -492,6 +491,8 @@ Detalle por avería, fechas y runs que no se usan: [BITACORA.md](BITACORA.md#qu�
 - Probar `reglas_p1` dentro del motor: un run corto con las tres herramientas.
 - Comprobar en el testbed lo que cambió después de medirlo: s16, s17 y s22 con el fondo de 100 peticiones/s (antes 120);
   s15 sobre la 0.5.0; s6 con el prompt actual; y las versiones 0.5.1, 0.5.2, 0.5.3, 0.5.5 y 0.5.6.
-- Borrar también los eventos de `p0-demo`: hoy solo se borran los de `p0-app`.
+- Borrar también los eventos de `p0-demo` y de `default`: hoy solo se borran los de `p0-app`. En `default` quedan los reinicios
+  de los nodos, y en la s51 Claude ve los de los runs anteriores.
+- Dar más margen a `kube-state-metrics` en los nodos: se cuelga, se reinicia y anula runs (s31 y s51). Límite de 100m de CPU.
 - Meter en el repositorio un programa que revise los comandos contra la guardia. El que se usa no está guardado aquí.
 - Mover management: [../MIGRACION.md](../MIGRACION.md).

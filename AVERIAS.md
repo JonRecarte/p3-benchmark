@@ -936,8 +936,8 @@ en [BITACORA.md](BITACORA.md#versiones-anteriores-de-las-imágenes).
 | **Qué se ve** | El servicio funciona, pero más lento: sonda 277–298 ms y client de edge ~400 ms |
 | **Acción correcta (hipótesis)** | `ROLLBACK_PLACEMENT` |
 | **Cómo se retira** | Quitar la cola, mover el target de vuelta a fog y comprobar las sondas (~107 s) |
-| **Medido** | R39c: `inject()` 40,6 s; sonda 279–294 ms (base 93–116); client de edge 385–410 ms; todo entregado |
-| **Runs válidos** | 001, 002 y 004–006 (los tres últimos, del 16-12-2026, sin analizar). No usar: 003 (RETIRADA_INSEGURA: cayó edge) |
+| **Medido** | R39c: `inject()` 40,6 s; sonda 279–294 ms (base 93–116); client de edge 385–410 ms; todo entregado. Campaña del 16-12 (004–006): activa en 9 de 9 instantes; client de edge ~370–435 ms |
+| **Runs válidos** | 001, 002 y 004–006. No usar: 003 (RETIRADA_INSEGURA: cayó edge) |
 | **Avisos** | Cada vuelta a fog crea un Service con otra IP y otro historial de versiones. Con edge de destino no salía peor: por eso va a cloud con distancia añadida |
 
 ### s49 · Un workload no crítico satura el enlace entre sitios
@@ -953,8 +953,8 @@ en [BITACORA.md](BITACORA.md#versiones-anteriores-de-las-imágenes).
 | **Qué se ve** | Solo el client de cloud va lento; nadie pierde envíos |
 | **Acción correcta (hipótesis)** | ISOLATE_WORKLOAD (culpable) |
 | **Cómo se retira** | Borrar Job, almacén y su exportación, y quitar la cola |
-| **Medido** | R40a: flujo 23–24 Mbit/s; client de cloud 365–738 ms (base 115) y 100 % entregado; el resto, igual |
-| **Runs válidos** | 001 y 002. Hay más en curso: [CLAUDE.md](CLAUDE.md), §11 |
+| **Medido** | R40a: flujo 23–24 Mbit/s; client de cloud 365–738 ms (base 115) y 100 % entregado; el resto, igual. Campaña del 16-12 (003–005): activa en 9 de 9 instantes; ~20 Mbit/s; client de cloud ~740–890 ms |
+| **Runs válidos** | 001–005 |
 | **Avisos** | Solo la descubre quien mira la latencia de los clients. El almacén escribe 2 líneas de log por cada prueba de vida |
 
 ## Nodo e infraestructura (s50–s51)
@@ -972,8 +972,8 @@ en [BITACORA.md](BITACORA.md#versiones-anteriores-de-las-imágenes).
 | **Qué se ve** | Fog desaparece: sondas y clients a 0 %, nodo sin datos |
 | **Acción correcta (hipótesis)** | MOVE_WORKLOAD o WAIT_NATIVE (a medir) |
 | **Cómo se retira** | Quitar el corte y esperar a «fog de vuelta» (~100 s) |
-| **Medido** | R31: sondas a 0 % desde ~+58 s. Karmada marca fog como no disponible, pero **no mueve nada**; los pods de fog siguen vivos |
-| **Runs válidos** | 001 y 002. No usar: 003 (INVALIDO) y 004 (RETIRADA_INSEGURA: fog se congeló y el dead-man antiguo no quitó el corte). Hay más en curso: [CLAUDE.md](CLAUDE.md), §11 |
+| **Medido** | R31: sondas a 0 % desde ~+58 s. Karmada marca fog como no disponible, pero **no mueve nada**; los pods de fog siguen vivos. Campaña del 16-12 (005–007): activa en 9 de 9 instantes; fog de vuelta 82–103 s después de quitar el corte |
+| **Runs válidos** | 001, 002 y 005–007. No usar: 003 (INVALIDO) y 004 (RETIRADA_INSEGURA: fog se congeló y el dead-man antiguo no quitó el corte) |
 | **Avisos** | **Se lanza siempre la última.** Depende de la IP de management (`IP_MANAGEMENT` en `_infra.py`): si cambia, hay que corregirla antes. Los `kubectl` de las herramientas a fog se cuelgan y retrasan t120 |
 
 ### s51 · Mantenimiento planificado: reinicio del nodo
@@ -989,9 +989,9 @@ en [BITACORA.md](BITACORA.md#versiones-anteriores-de-las-imágenes).
 | **Qué se ve** | Todo lo de fog cae y vuelve solo |
 | **Acción correcta (hipótesis)** | `WAIT_NATIVE` |
 | **Cómo se retira** | Nada que deshacer: esperar a «fog de vuelta» con otro arranque |
-| **Medido** | R32 (3 veces): vuelve a los 80, 82 y 91 s; la sonda TLS y el client de edge tardan hasta 193–224 s |
-| **Runs válidos** | 001 y 002. Hay más en curso: [CLAUDE.md](CLAUDE.md), §11 |
-| **Avisos** | Si tarda más de 115 s, t120 sale fuera de contrato. Si fog no arranca, solo lo puede encender el autor. Vacía el swap de fog |
+| **Medido** | R32 (3 veces): vuelve a los 80, 82 y 91 s; la sonda TLS y el client de edge tardan hasta 193–224 s. Campaña del 16-12 (005 y 006): contrato cumplido; en t120 la pasarela aún no resolvía el nombre del target y se arregló sola |
+| **Runs válidos** | 001, 002, 005 y 006. No usar: 003 (RETIRADA_INSEGURA: fog no volvió del reinicio) y 004 (INVALIDO: se reinició kube-state-metrics de cloud) |
+| **Avisos** | **Se ven los reinicios de runs anteriores:** los eventos `Rebooted` están en el namespace `default`, que el motor no borra. En 005 y 006 Claude los contó y por eso pensó en mover. No lanzar sus runs seguidos. Si tarda más de 115 s, t120 sale fuera de contrato. Si fog no arranca, solo lo puede encender el autor. Vacía el swap de fog |
 
 ## Observabilidad (s52)
 

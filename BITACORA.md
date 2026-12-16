@@ -73,7 +73,8 @@ Contenido: [Fechas](#resumen-por-fechas) · [Campañas](#campañas) · [Incident
 | 15-12, 14:08–15:04 | s2, s31 y s55 ×1, Claude y Codex (Sol) | 3/3 |
 | 15-12, 17:18–21:30 | Campaña larga, primer intento | Parada: edge estaba averiado. s53 run_003 contaminado |
 | 15/16-12, 21:38–04:06 | Campaña larga: s53–s57, s43–s51 ×3 | 30 de 42. Parada en s48 run_003 al caer edge |
-| 16-12, desde 07:08 | s48, s49, s51 y s50 ×3 | Estado en [CLAUDE.md](CLAUDE.md), §11 |
+| 16-12, 07:08–09:02 | s48, s49, s51 y s50 ×3 | 6 OK (s48 y s49). Parada en el primero de s51: fog no volvió del reinicio |
+| 16-12, 12:30–13:42 | s51 y s50 ×3 | 5 OK y 1 INVALIDO (s51 run_004). Fog volvió de los 3 reinicios y de los 3 cortes |
 
 **Detalles que explican datos:**
 
@@ -81,7 +82,7 @@ Contenido: [Fechas](#resumen-por-fechas) · [Campañas](#campañas) · [Incident
 - **Noche del 09 al 10-12:** 30 de 33 bases sin problema. Las 3 falsas alarmas decían lo mismo: target al límite de CPU
   con el fondo a 120/s. Era cierto, y de ahí salió bajarlo a 100/s.
 - **Campañas sin intercalar** (los runs de una avería, seguidos): la base puede ver rastros del run anterior. Pasó en s39
-  run_003, s48 run_002, s51 run_002, s55 run_002 y en 10 de las 15 bases de s26–s32.
+  run_003, s48 run_002, s51 run_002, 005 y 006, s55 run_002 y en 10 de las 15 bases de s26–s32.
 - **s49 tiene los runs 001 y 002 muy distintos en la respuesta**, no en la avería: en el primero Claude no miró los clients.
 
 ## Incidentes
@@ -107,6 +108,8 @@ Contenido: [Fechas](#resumen-por-fechas) · [Campañas](#campañas) · [Incident
 | 15-12, 16:07–21:34 | El client de edge no entrega nada, con todo en verde | [M] Faltaban la regla y las 6 rutas de la tabla 150. [I] Las borró networkd al reiniciarse | Borrar el pod `submariner-routeagent` de edge. Reiniciar el gateway no bastó |
 | 15-12, 21:04 | fog se reinicia solo | Causa desconocida. No se vio hasta el día siguiente | — |
 | 16-12, 04:00:20–06:52 | edge cae durante la retirada de s48 run_003 | [M] Carga 1,0 y ~384 MB libres justo antes. Causa desconocida | Repetir s48 entera; `BLOQUEADO` borrado a las 07:05 con permiso |
+| 16-12, 08:36–12:06 | fog no vuelve del reinicio de s51 run_003 | [M] Contestaba al ping y aceptaba conexiones, pero ni SSH ni la API respondían; antes, 943 MB libres y carga 1,6. No se sabe si se colgó al apagarse o al arrancar. Causa desconocida | El autor reinicia la máquina desde VirtualBox. `BLOQUEADO` borrado a las 12:25 con permiso |
+| 16-12, 12:12–12:20 | El swap de fog sube de 47 a ~630 MB, con carga 10–14, seis minutos después de arrancar | [M] Empieza con la primera entrada por SSH. [I] La provocan las entradas por SSH para comprobar el nodo, como el 09-12 | Se calma solo. Tras un arranque, comprobar fog desde Prometheus y `kubectl`, no por SSH |
 
 **Por qué se congelan las máquinas (16-12).** [M] En la ventana de VirtualBox de edge hay una tortuga verde: VirtualBox
 funciona encima de Hyper-V. [M] Hay 15 CPU virtuales repartidas en un Xeon W-2235 de 6 núcleos. [M] management solo tiene
@@ -138,6 +141,8 @@ s24, 72 %; s18, 40–68 %; las demás de esa noche, 0–9 %. [I] Comparten el di
 | s31 run_002 | INVALIDO | kube-state-metrics de fog se reinició; es crónico |
 | s43 run_002 | Sin cerrar | Apagón. Las 4 preguntas están hechas y la avería, retirada. **Darlo por inválido está propuesto, sin decidir** |
 | s48 run_003 | RETIRADA_INSEGURA | edge cayó en la retirada |
+| s51 run_003 | RETIRADA_INSEGURA | fog no volvió del reinicio |
+| s51 run_004 | INVALIDO | kube-state-metrics de cloud dejó de contestar un minuto y se reinició. Empezó antes de inyectar |
 | s50 run_003 y 004 | INVALIDO / RETIRADA_INSEGURA | fog congelado |
 | s53 run_003 | OK | **Contaminado:** edge no entregaba nada. No usar aunque diga COMPLETADO |
 | s53 run_004 | INTERRUMPIDO | Parado antes de inyectar |
@@ -179,10 +184,10 @@ respuestas eran secundarias: lo que importaba era que la avería y el motor func
 | s44 | Solo en t030, como debe | No hacer nada |
 | s45 · s46 | 15/15 · 15/15 | Reiniciar el gateway o el routeagent de edge: no quitaría la causa |
 | s47 | 15/15 | Recrear el `ServiceExport` |
-| s48 | 0/6 sin objetivo de latencia; 3/3 con él (run_003) | Devolver el target a fog |
-| s49 | 3/6 | Suspender el Job |
-| s50 | 6/6 y 6/6 | Recuperar el nodo y, a los ~5 min, mover a cloud |
-| s51 | Sí | Esperar |
+| s48 | 0/6 sin objetivo de latencia; con él, 9/9 (004–006) y 3/3 (003, que no se usa) | Devolver el target a fog |
+| s49 | 3/6 sin objetivo de latencia; 9/9 con él (003–005) | Suspender el Job |
+| s50 | 15/15 | Recuperar el nodo y mover a cloud. 001 y 002, a los ~5 min; 005–007, ya en t120 |
+| s51 | t030, 4/4 | Esperar y comprobar. En 005 y 006, en t120 propone reiniciar la pasarela (se arregló sola) y mover si fog se sigue reiniciando |
 | s52 | 2 de los 5 runs | Revisar el cortafuegos. Los demás, «sin problema» |
 | s53 · s54 · s57 | 5/5 · correcto · correcto | Mover a cloud en t300 · nada · nada |
 | s55 · s56 | 0/4 con el prompt antiguo; **6/6** con el actual | Volver de versión · bajar a 1 réplica |
@@ -240,6 +245,9 @@ La CPU de management pasó del 72 al 86 % (máximo 94). La cuota de 5 h subió 7
 |---|---|---|---|
 | Sano | 14/296 (5 %) | 65/296 (22 %) | 216/296 (73 %) |
 | Con avería | 605/736 (82 %) | 460/736 (62 %) | 706/736 (96 %) |
+
+Con los 11 runs válidos del 16-12 (s48–s51), 287 runs: sano, 14/307 (5 %), 65/307 (21 %) y 216/307 (70 %); con avería,
+634/765 (83 %), 481/765 (63 %) y 735/765 (96 %). En ninguno de los 11 hubo falsas alarmas en la base, tampoco de las reglas.
 
 Es detección, no acierto: en s54 y s57 lo correcto es «sin problema», y parte de las 14 de Claude eran problemas reales
 ajenos. Con avería, la adaptada solo propone reiniciar (402 de 736) o nada (334).
