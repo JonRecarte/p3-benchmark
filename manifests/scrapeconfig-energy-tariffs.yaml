@@ -1,0 +1,19 @@
+# P3 (15-12-2026, averías 53–57): Prometheus de management raspa el servicio de tarifas de energía
+# (contenedor Docker en el host de management, fuera de Kubernetes; scenarios/_energia.py).
+# La etiqueta `cluster` la pone el propio servicio (el sitio de cada tarifa): aquí no se añade
+# ninguna, para que no choque. Se aplica en management.
+apiVersion: monitoring.coreos.com/v1alpha1
+kind: ScrapeConfig
+metadata:
+  name: p0-energy-tariffs
+  namespace: monitoring
+  labels:
+    release: p0-monitoring
+spec:
+  metricsPath: /metrics
+  scheme: HTTP
+  staticConfigs:
+    - labels:
+        job: energy-tariffs
+      targets:
+        - 192.168.0.65:8098

@@ -1,0 +1,111 @@
+# P3 (10-12-2026): pasarela TLS delante del target (avería 33, decisiones T1–T7 aprobadas por el
+# autor). Karmada: Deployment + Service + PropagationPolicy (fog, como el target). El ServiceExport
+# va aparte, en fog (serviceexport-tls-gateway.yaml). El Secret `tls-gateway-cert` lo crea
+# target-tls/crear-pki.sh directamente en fog, cloud y edge (no está en el repositorio).
+# Vuelta atrás: borrar estos objetos en Karmada, el ServiceExport en fog y, con
+# target-tls/borrar-pki.sh, los Secrets y ConfigMaps.
+# 10-12-2026 (avería 42 y R24b, decididos por el autor): imagen canónica 1.2.0 (la 1.0.0 + recarga
+# del certificado cuando cambian los ficheros + tope de 256 conexiones) y límite de memoria 128Mi
+# (con 64Mi la 1.0.0 murió por OOM 5 veces con la carga de s7 por TLS; la 1.2.0 con 256 conexiones
+# abiertas, 93 MiB medidos en local).
+# 10-12-2026 (R24c, decidido por el autor): MAX_CONNECTIONS=64. Con 256 y 128Mi, la carga de s7 por
+# TLS (tormenta de apretones de manos del client de edge) la llevó a ~125 MiB y murió por OOM 4 veces.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tls-gateway
+  namespace: p0-app
+  labels:
+    app: tls-gateway
+    p0-component: workload-gateway
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: tls-gateway
+  template:
+    metadata:
+      labels:
+        app: tls-gateway
+        p0-component: workload-gateway
+    spec:
+      containers:
+        - name: tls-gateway
+          image: 192.168.0.65:5000/tls-gateway:1.2.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8443
+              name: https
+            - containerPort: 8090
+              name: health
+          env:
+            - name: UPSTREAM_HOST
+              value: "http-workload-target.p0-app.svc.clusterset.local"
+            - name: UPSTREAM_PORT
+              value: "8080"
+            - name: MAX_CONNECTIONS
+              value: "64"
+          volumeMounts:
+            - name: tls
+              mountPath: /etc/tls-gateway
+              readOnly: true
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8090
+            initialDelaySeconds: 2
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8090
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 5
+          resources:
+            requests:
+              cpu: "25m"
+              memory: "32Mi"
+            limits:
+              cpu: "250m"
+              memory: "128Mi"
+      volumes:
+        - name: tls
+          secret:
+            secretName: tls-gateway-cert
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tls-gateway
+  namespace: p0-app
+  labels:
+    app: tls-gateway
+    p0-component: workload-gateway
+spec:
+  type: ClusterIP
+  selector:
+    app: tls-gateway
+  ports:
+    - name: https
+      port: 8443
+      targetPort: 8443
+---
+apiVersion: policy.karmada.io/v1alpha1
+kind: PropagationPolicy
+metadata:
+  name: tls-gateway-policy
+  namespace: p0-app
+spec:
+  conflictResolution: Overwrite
+  resourceSelectors:
+    - apiVersion: apps/v1
+      kind: Deployment
+      name: tls-gateway
+    - apiVersion: v1
+      kind: Service
+      name: tls-gateway
+  placement:
+    clusterAffinity:
+      clusterNames:
+        - fog

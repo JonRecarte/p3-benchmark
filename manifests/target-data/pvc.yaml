@@ -1,0 +1,19 @@
+# Reclamación del volumen propio del target (averías 21–25; D2). La misma en fog, cloud y edge
+# (se aplica en cada cluster, no en Karmada); se une al PV local de ese cluster por su claimRef.
+# La clase `appdata-local` no existe como StorageClass a propósito: así nadie la aprovisiona y
+# el PVC solo puede unirse al PV estático.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: http-workload-target-data
+  namespace: p0-app
+  labels:
+    app: http-workload-target
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: appdata-local
+  volumeMode: Filesystem
+  resources:
+    requests:
+      storage: 256Mi

@@ -1,0 +1,129 @@
+# P3 (06-12-2026): copia de manifests/phase4/http-workload-target/http-workload-target.yaml
+# de P0 con la imagen 0.2.1 (workloads/http-workload-target de P3). Vuelta atrás: aplicar el
+# manifiesto de P0 (imagen 0.1.0) en Karmada.
+# 08-12-2026: imagen canónica 0.2.4 (workloads/http-workload-target-0.2.4; avería 17). Se desplegó
+# con `_despliegue.asegurar_historial()` (0.2.3 y después 0.2.4), no aplicando este fichero.
+# Decisión D1 de las averías 21–25: imagen canónica 0.3.0 (registro de eventos en el volumen
+# propio `/data`, PVC `http-workload-target-data` de manifests/target-data/, que NO propaga Karmada:
+# existe en cada cluster miembro) y almacenamiento temporal 64Mi/256Mi. Se despliega con
+# `_despliegue.asegurar_historial()` (0.2.4 y después 0.3.0, con esta plantilla), no aplicando
+# este fichero.
+# 10-12-2026 (averías 40–42, decididas por el autor): imagen canónica 0.5.0 (la 0.4.0 + validación
+# de cada `source_id` contra el registro de fuentes externo, `SOURCE_REGISTRY_URL`: contenedor
+# `source-registry` en management, fuera de Kubernetes). Se despliega con
+# `_despliegue.asegurar_historial()` (0.4.0 y después 0.5.0, con esta plantilla).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: http-workload-target
+  namespace: p0-app
+  labels:
+    app: http-workload-target
+    p0-component: workload-target
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: http-workload-target
+  template:
+    metadata:
+      labels:
+        app: http-workload-target
+        p0-component: workload-target
+    spec:
+      containers:
+        - name: http-workload-target
+          image: 192.168.0.65:5000/p0-http-workload-target:0.5.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+              name: http
+          env:
+            # Almacén de eventos de la 0.2.1 (solo para POST /data con "store": true).
+            # 8 conexiones x 100 ms = 80 escrituras/s por réplica.
+            - name: STORE_SLOTS
+              value: "8"
+            - name: STORE_WRITE_MS
+              value: "100"
+            - name: STORE_WAIT_TIMEOUT_SECONDS
+              value: "5"
+            - name: STORE_MAX_WAITING
+              value: "200"
+            # Registro de fuentes (servicio de otro equipo, fuera de los clusters). La 0.4.0 y
+            # anteriores lo ignoran.
+            - name: SOURCE_REGISTRY_URL
+              value: "http://192.168.0.65:8099"
+          volumeMounts:
+            - name: data
+              mountPath: /data
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8080
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            # timeoutSeconds EXPLICITO (el default de Kubernetes es 1 s). Con un limite de 250
+            # milicores, una carga que satura la cuota del cgroup hace que /ready tarde mas de
+            # 1 s: el pod sale de los endpoints del Service, la QoS se desploma y el escenario
+            # de CPU quedaria contaminado con un falso fallo de QoS. Medido el 2026-07-30.
+            timeoutSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            # Igual que arriba, y aqui es peor: con el default de 1 s el KUBELET reinicia el
+            # contenedor en 20-30 s bajo saturacion de CPU (reproducido el 2026-07-30: dd con
+            # nice 19 en 250m -> restart a los ~25 s). Ese reinicio se lleva la carga inyectada
+            # y la averia se auto-cura antes de que el controller pueda actuar; es la causa real
+            # de los 11 de 30 runs fallidos de s3. Con 5 s x 3 fallos hay 15 s de gracia, y el
+            # controller (que detecta en ~11 s) puede llegar primero.
+            timeoutSeconds: 5
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+              # 0.3.0: caché de referencia de 48 MB en /tmp + logs del contenedor (<= 50 MiB)
+              ephemeral-storage: "64Mi"
+            limits:
+              # 320m y NO 250m: el vehiculo de CPU de la matriz de escenarios inyecta carga
+              # con `dd`, cuyo techo de demanda son ~280-300 mcores. Con un limite de 250m un solo
+              # `dd` SATURA la cuota del cgroup, `/health` se ralentiza, la livenessProbe falla y el
+              # kubelet reinicia el contenedor llevandose la averia inyectada: el experimento se
+              # auto-cura y la escalera nunca arranca (medido 2026-07-30: reinicio a los ~150 s).
+              # Con 320m quedan ~40m de holgura y el ratio se queda en 0,875 — por encima del 0,85
+              # que detona B02, y por debajo del punto en que se asfixia `/health`.
+              # Mismo principio que FILL_FRACTION=0.90 en el vehiculo de RAM.
+              # Este valor es el canonico del testbed y esta replicado en `evaluation/common.py`
+              # (CANONICO_CPU), de donde lo leen los tres vehiculos: si se cambia aqui, cambiar alli.
+              cpu: "320m"
+              # 80Mi y NO 256Mi: la escalera de RAM tiene que llegar al MOVE, y para eso pasa por
+              # C02 -> 3 replicas. El detonante `pod_memory_usage_ratio > 0.85` es AGREGADO (suma
+              # de working sets / suma de limites), y las guardas de C02 y D01 exigen que el nodo
+              # conserve 512 MB libres. Con fog a ~1013 MB disponibles quedan ~501 MB para el
+              # workload: con 3 replicas de 256Mi al 85 % pediria 653 MB y rompe la guarda; con
+              # 160Mi (el objetivo de C01) pide 408 MB y deja 93 MB de holgura. La app sola usa
+              # 39 MiB de working set (medido 2026-07-30), asi que 80Mi le deja 41 de margen.
+              memory: "80Mi"
+              ephemeral-storage: "256Mi"
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: http-workload-target-data
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: http-workload-target
+  namespace: p0-app
+  labels:
+    app: http-workload-target
+spec:
+  type: ClusterIP
+  selector:
+    app: http-workload-target
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080

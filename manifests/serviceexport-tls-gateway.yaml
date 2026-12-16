@@ -1,0 +1,6 @@
+# P3 (10-12-2026): se aplica directamente en el miembro fog (como el ServiceExport del target).
+apiVersion: multicluster.x-k8s.io/v1alpha1
+kind: ServiceExport
+metadata:
+  name: tls-gateway
+  namespace: p0-app

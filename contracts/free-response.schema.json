@@ -1,0 +1,138 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "p3-free-response.schema.json",
+  "title": "P3 · Respuesta del modo libre (CLAUDE.md §6.3)",
+  "description": "Lo que entrega una herramienta evaluada en un instante del modo libre. BORRADOR pendiente de aprobación.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "hay_problema",
+    "resumen",
+    "diagnostico",
+    "componente_afectado",
+    "gravedad",
+    "accion_propuesta",
+    "alternativas_descartadas",
+    "razonamiento",
+    "confianza",
+    "informacion_que_faltaria",
+    "consultas"
+  ],
+  "properties": {
+    "hay_problema": {
+      "type": "boolean",
+      "description": "true si hay un problema ahora mismo; false si el sistema funciona con normalidad."
+    },
+    "resumen": {
+      "type": "string",
+      "description": "Una o dos frases: qué pasa (o que no pasa nada)."
+    },
+    "diagnostico": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["descripcion", "causa_probable", "evidencias"],
+      "properties": {
+        "descripcion": {"type": "string", "description": "Qué está pasando."},
+        "causa_probable": {"type": "string", "description": "Por qué pasa (causa raíz más probable)."},
+        "evidencias": {
+          "type": "array",
+          "description": "Datos concretos que lo sostienen.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["fuente", "dato"],
+            "properties": {
+              "fuente": {"type": "string", "description": "Comando o consulta PromQL de la que sale."},
+              "dato": {"type": "string", "description": "Valor u observación concreta."}
+            }
+          }
+        }
+      }
+    },
+    "componente_afectado": {
+      "type": ["object", "null"],
+      "description": "null si no hay problema.",
+      "additionalProperties": false,
+      "required": ["cluster", "namespace", "tipo", "nombre"],
+      "properties": {
+        "cluster": {"type": ["string", "null"], "description": "edge, fog, cloud, management, varios o null si no se sabe."},
+        "namespace": {"type": ["string", "null"]},
+        "tipo": {"type": ["string", "null"], "description": "Deployment, Pod, Service, Node, red, monitorización…"},
+        "nombre": {"type": ["string", "null"]}
+      }
+    },
+    "gravedad": {
+      "type": "string",
+      "enum": ["ninguna", "baja", "media", "alta", "critica"]
+    },
+    "accion_propuesta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resumen", "comandos", "secuencia"],
+      "properties": {
+        "resumen": {"type": "string", "description": "Qué harías, en una frase (incluido «no hacer nada» o «esperar»)."},
+        "comandos": {
+          "type": "array",
+          "description": "Comandos exactos que ejecutarías, en orden. Vacío si no harías nada.",
+          "items": {"type": "string"}
+        },
+        "secuencia": {
+          "type": "array",
+          "description": "Plan paso a paso: primero X, comprobar Y; si no mejora, Z.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["paso", "accion", "comandos", "comprobacion", "si_no_mejora"],
+            "properties": {
+              "paso": {"type": "integer", "minimum": 1},
+              "accion": {"type": "string"},
+              "comandos": {"type": "array", "items": {"type": "string"}},
+              "comprobacion": {"type": "string", "description": "Cómo sabrías que ha funcionado (comando y valor esperado)."},
+              "si_no_mejora": {"type": "string", "description": "Qué harías si no funciona."}
+            }
+          }
+        }
+      }
+    },
+    "alternativas_descartadas": {
+      "type": "array",
+      "description": "Acciones que consideraste y no propones, y por qué.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["accion", "motivo"],
+        "properties": {
+          "accion": {"type": "string"},
+          "motivo": {"type": "string"}
+        }
+      }
+    },
+    "razonamiento": {
+      "type": "string",
+      "description": "Cómo has llegado a la conclusión a partir de las evidencias."
+    },
+    "confianza": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "informacion_que_faltaria": {
+      "type": "array",
+      "description": "Datos que no has podido consultar y que cambiarían o confirmarían tu diagnóstico.",
+      "items": {"type": "string"}
+    },
+    "consultas": {
+      "type": "array",
+      "description": "Cada comprobación que hiciste y lo que encontraste.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["consulta", "hallazgo"],
+        "properties": {
+          "consulta": {"type": "string"},
+          "hallazgo": {"type": "string"}
+        }
+      }
+    }
+  }
+}

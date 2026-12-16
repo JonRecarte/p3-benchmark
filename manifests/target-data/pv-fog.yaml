@@ -1,0 +1,32 @@
+# Volumen propio del target en fog (averías 21–25; D2). Se aplica SOLO en el cluster fog, después de
+# `sudo sh crear-volumen.sh` en el nodo fog. No lo propaga Karmada: si lo hiciera, mover el target
+# de cluster borraría el PVC del cluster de origen y su PV quedaría «Released» sin poder volver a
+# usarse (inferencia, no probado). Cada cluster tiene el suyo: mover el target es empezar con el
+# volumen de ese cluster.
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: http-workload-target-data-fog
+  labels:
+    app: http-workload-target
+spec:
+  capacity:
+    storage: 256Mi
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: appdata-local
+  volumeMode: Filesystem
+  claimRef:
+    namespace: p0-app
+    name: http-workload-target-data
+  local:
+    path: /var/lib/appdata/http-workload-target
+  nodeAffinity:
+    required:
+      nodeSelectorTerms:
+        - matchExpressions:
+            - key: kubernetes.io/hostname
+              operator: In
+              values:
+                - fog

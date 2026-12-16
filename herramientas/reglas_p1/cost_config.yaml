@@ -1,0 +1,72 @@
+# ============================================================
+# cost_config.yaml — coste por franja horaria y geografia (H02)
+#
+# FICHERO APARTE de config.yaml A PROPOSITO, y no es solo orden: el arnes de evaluacion
+# llama a `set_loop_enabled` DOS VECES POR RUN (paso 1c/6 encender, 3b/6 apagar), y eso
+# EDITA `config.k8s.yaml` y ejecuta `deploy.sh`. En una campaña de 18 runs son 36
+# reescrituras, una cada ~15 min. Si la tabla de precios viviera ahi, el vehiculo de H02 y
+# el arnes escribirian el mismo fichero durante la campaña —el vehiculo entrando entre el
+# 1b2 y el 1c— y la carrera seria silenciosa. Con fichero propio no existe.
+#
+# QUE MODELA. Que computar de dia cuesta mas que de noche, y que la noche esta en otro
+# huso. Si en Europa es de dia, mover el workload a Los Angeles sale mas barato... pero
+# mudarse tambien cuesta, asi que solo merece la pena si la ventaja va a DURAR.
+#
+# LA COMPARACION, que es la contribucion del bloque:
+#
+#     cost_net_saving = (precio_aqui - precio_alli) x horas_hasta_el_cambio - move_cost
+#
+# H02 dispara si eso es positivo. Despejando sale un TIEMPO MINIMO DE PERMANENCIA:
+#
+#     merece la pena  <=>  horas_hasta_el_cambio > move_cost / (precio_aqui - precio_alli)
+#                                               = 0,20 / 0,60 = 0,333 h = 20 min
+#
+# O sea que la regla SE NIEGA a mudarse a menos de 20 min de la frontera de franja. Ese
+# comportamiento —la abstencion— no es un caso especial en el codigo: sale de la
+# aritmetica, y es lo que mide `s8_c_cost_abstain`.
+#
+# ALCANCE. Los precios se DECLARAN y la geografia es EMULADA (cuatro VMs en un anfitrion,
+# en Europa). Lo que se demuestra es la POLITICA de emplazamiento sensible al coste, no un
+# ahorro real de dinero. Misma honestidad que el modelo de Kepler alterado de H01.
+# ============================================================
+
+# INTERRUPTOR MAESTRO. Con `false`, `cost_metrics_available` vale 0 y H02 es
+# INDISPARABLE — estructuralmente, no por umbral.
+#
+# POR QUE HACE FALTA, y por que es mas fuerte que un umbral inalcanzable: los precios
+# cambian CON EL RELOJ. Sin interruptor, H02 dispararia sola al cruzar la frontera de hora
+# en medio de cualquier campaña desatendida, sobre un sistema SANO —H02, como H01, no
+# tiene precondicion de averia—. H01 necesita un artefacto raro para disparar de mas;
+# esto solo necesita que pase el tiempo. Lo enciende el vehiculo, para su run, y lo apaga
+# al revertir.
+enabled: false
+
+# Precio del compute, en unidades arbitrarias por hora. Dos franjas y nada mas: el
+# escenario es un DEMOSTRADOR y la tabla tiene que poder leerse de un vistazo.
+price_day: 1.00
+price_night: 0.40
+
+# Fronteras de la franja de dia, en hora LOCAL de cada cluster.
+day_start_local: 8
+day_end_local: 20
+
+# Coste de UNA reubicacion, en las MISMAS unidades que el precio.
+#
+# PARAMETRO DECLARADO, y conviene decir que representa: egreso de datos y recalentamiento
+# del servicio en el destino. NO el hueco de servicio del propio MOVE — ese esta medido
+# (~13 s de servicio perdido en los pilotos de H01 del 25-08) y a 1,00/hora son 0,0036
+# unidades, o sea despreciable: con ese valor la mudanza saldria gratis siempre y la
+# comparacion no morderia. Con 0,20 el punto de equilibrio son 20 min, que es un numero
+# interpretable y el que hace falta para que la abstencion exista.
+move_cost: 0.20
+
+# LA GEOGRAFIA, emulada: hora local = UTC + offset. Es el unico mando que toca el
+# vehiculo — mueve `cloud` para ponerlo en su noche a 6 h de amanecer (`s8_b`) o a 10 min
+# (`s8_c`). No falsea precios: finge que el candidato esta en otro huso, que es
+# exactamente lo que el escenario dice demostrar. Y hace el run DETERMINISTA a cualquier
+# hora, imprescindible en campañas desatendidas: si dependiera de la hora real, un run a
+# las 3 de la mañana mediria lo contrario.
+utc_offset:
+  edge: 2       # Europa/Madrid
+  fog: 2        # Europa/Madrid
+  cloud: -7     # America/Los_Angeles

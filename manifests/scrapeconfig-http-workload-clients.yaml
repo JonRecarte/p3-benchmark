@@ -1,0 +1,25 @@
+# P3 (06-12-2026): Prometheus de management raspa /metrics de los dos clients (0.2.1) por su nombre
+# clusterset, igual que cloudprober sondea sus /health. Se aplica en management.
+apiVersion: monitoring.coreos.com/v1alpha1
+kind: ScrapeConfig
+metadata:
+  name: p0-http-workload-clients
+  namespace: monitoring
+  labels:
+    release: p0-monitoring
+spec:
+  metricsPath: /metrics
+  scheme: HTTP
+  staticConfigs:
+    - labels:
+        cluster: edge
+        job: http-workload-client
+        workload: http-workload-client
+      targets:
+        - http-workload-client.p0-app.svc.clusterset.local:8081
+    - labels:
+        cluster: cloud
+        job: http-workload-client
+        workload: http-workload-client-cloud
+      targets:
+        - http-workload-client-cloud.p0-app.svc.clusterset.local:8081

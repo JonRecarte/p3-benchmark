@@ -1,0 +1,93 @@
+# P3 (06-12-2026): SEGUNDO client, permanente en cloud. Misma imagen y configuración que el de
+# edge (un evento cada 5 s); solo cambian el nombre, SOURCE_ID y el límite de CPU.
+# Karmada: Deployment + Service + PropagationPolicy. El ServiceExport va aparte, en cloud.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: http-workload-client-cloud
+  namespace: p0-app
+  labels:
+    app: http-workload-client-cloud
+    p0-component: workload-client
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: http-workload-client-cloud
+  template:
+    metadata:
+      labels:
+        app: http-workload-client-cloud
+        p0-component: workload-client
+    spec:
+      containers:
+        - name: http-workload-client-cloud
+          image: 192.168.0.65:5000/p0-http-workload-client:0.2.2
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8081
+              name: http
+          env:
+            - name: TARGET_URL
+              value: "http://http-workload-target.p0-app.svc.clusterset.local:8080/data"
+            - name: SOURCE_ID
+              value: "cloud-http-workload-client"
+            - name: SEND_INTERVAL_SECONDS
+              value: "5"
+            - name: REQUEST_TIMEOUT_SECONDS
+              value: "2"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8081
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8081
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              # cloud tiene 4 CPU; aiohttp gasta ~1,8 ms de CPU por petición (medido el 06-12-2026)
+              cpu: "1500m"
+              memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: http-workload-client-cloud
+  namespace: p0-app
+  labels:
+    app: http-workload-client-cloud
+    p0-component: workload-client
+spec:
+  type: ClusterIP
+  selector:
+    app: http-workload-client-cloud
+  ports:
+    - name: http
+      port: 8081
+      targetPort: 8081
+---
+apiVersion: policy.karmada.io/v1alpha1
+kind: PropagationPolicy
+metadata:
+  name: http-workload-client-cloud-policy
+  namespace: p0-app
+spec:
+  resourceSelectors:
+    - apiVersion: apps/v1
+      kind: Deployment
+      name: http-workload-client-cloud
+    - apiVersion: v1
+      kind: Service
+      name: http-workload-client-cloud
+  placement:
+    clusterAffinity:
+      clusterNames:
+        - cloud

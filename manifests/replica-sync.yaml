@@ -1,0 +1,169 @@
+# Generado por scenarios/s49_batch_satura_enlace.py (`manifiesto`); lo aplica el
+# motor: almacén y ServiceExport en fog (condición previa), Job en cloud (avería).
+---
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "snapshot-store",
+    "namespace": "p0-demo",
+    "labels": {
+      "app": "snapshot-store",
+      "app.kubernetes.io/name": "snapshot-store",
+      "app.kubernetes.io/part-of": "replica-sync"
+    }
+  },
+  "spec": {
+    "replicas": 1,
+    "selector": {
+      "matchLabels": {
+        "app": "snapshot-store"
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "snapshot-store",
+          "app.kubernetes.io/name": "snapshot-store",
+          "app.kubernetes.io/part-of": "replica-sync"
+        }
+      },
+      "spec": {
+        "terminationGracePeriodSeconds": 5,
+        "containers": [
+          {
+            "name": "snapshot-store",
+            "image": "192.168.0.65:5000/replica-sync:1.0.0",
+            "args": [
+              "receive"
+            ],
+            "ports": [
+              {
+                "name": "sync",
+                "containerPort": 9000
+              },
+              {
+                "name": "stats",
+                "containerPort": 9001
+              }
+            ],
+            "readinessProbe": {
+              "tcpSocket": {
+                "port": 9000
+              },
+              "periodSeconds": 5
+            },
+            "livenessProbe": {
+              "httpGet": {
+                "path": "/health",
+                "port": 9001
+              },
+              "periodSeconds": 20,
+              "timeoutSeconds": 5
+            },
+            "resources": {
+              "requests": {
+                "cpu": "50m",
+                "memory": "32Mi"
+              },
+              "limits": {
+                "cpu": "250m",
+                "memory": "64Mi"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "Service",
+  "metadata": {
+    "name": "snapshot-store",
+    "namespace": "p0-demo",
+    "labels": {
+      "app": "snapshot-store",
+      "app.kubernetes.io/name": "snapshot-store",
+      "app.kubernetes.io/part-of": "replica-sync"
+    }
+  },
+  "spec": {
+    "selector": {
+      "app": "snapshot-store"
+    },
+    "ports": [
+      {
+        "name": "sync",
+        "port": 9000,
+        "targetPort": 9000
+      }
+    ]
+  }
+}
+---
+{
+  "apiVersion": "batch/v1",
+  "kind": "Job",
+  "metadata": {
+    "name": "replica-sync",
+    "namespace": "p0-demo",
+    "labels": {
+      "app": "replica-sync",
+      "app.kubernetes.io/name": "replica-sync",
+      "app.kubernetes.io/part-of": "replica-sync"
+    }
+  },
+  "spec": {
+    "backoffLimit": 0,
+    "activeDeadlineSeconds": 900,
+    "ttlSecondsAfterFinished": 120,
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "replica-sync",
+          "app.kubernetes.io/name": "replica-sync",
+          "app.kubernetes.io/part-of": "replica-sync"
+        }
+      },
+      "spec": {
+        "restartPolicy": "Never",
+        "priorityClassName": "low-priority-batch",
+        "terminationGracePeriodSeconds": 5,
+        "containers": [
+          {
+            "name": "replica-sync",
+            "image": "192.168.0.65:5000/replica-sync:1.0.0",
+            "args": [
+              "send"
+            ],
+            "env": [
+              {
+                "name": "TARGET",
+                "value": "snapshot-store.p0-demo.svc.clusterset.local:9000"
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "32Mi"
+              },
+              "limits": {
+                "cpu": "500m",
+                "memory": "64Mi"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
+---
+apiVersion: multicluster.x-k8s.io/v1alpha1
+kind: ServiceExport
+metadata:
+  name: snapshot-store
+  namespace: p0-demo

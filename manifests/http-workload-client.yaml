@@ -1,0 +1,90 @@
+# P3 (06-12-2026): copia de manifests/phase4/http-workload-client/http-workload-client.yaml
+# de P0 con la imagen 0.2.1 (workloads/http-workload-client de P3). Mismo entorno que la 0.1.0:
+# los mandos nuevos (tasa, reintentos, límite de entrada) tienen sus valores por defecto en el
+# código y el motor los cambia en caliente. Vuelta atrás: aplicar el manifiesto de P0 en Karmada.
+# P3 (10-12-2026, avería 33, decisión T2): imagen 0.2.3 (workloads/http-workload-client-0.2.3);
+# entra en HTTPS por la pasarela tls-gateway y valida su certificado con la CA del ConfigMap
+# `internal-ca` (lo crea target-tls/crear-pki.sh en edge). Vuelta a la 0.2.2 por HTTP: imagen
+# 0.2.2, TARGET_URL http://http-workload-target.p0-app.svc.clusterset.local:8080/data, sin
+# CA_FILE ni el volumen.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: http-workload-client
+  namespace: p0-app
+  labels:
+    app: http-workload-client
+    p0-component: workload-client
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: http-workload-client
+  template:
+    metadata:
+      labels:
+        app: http-workload-client
+        p0-component: workload-client
+    spec:
+      containers:
+        - name: http-workload-client
+          image: 192.168.0.65:5000/p0-http-workload-client:0.2.3
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8081
+              name: http
+          env:
+            - name: TARGET_URL
+              value: "https://tls-gateway.p0-app.svc.clusterset.local:8443/data"
+            - name: CA_FILE
+              value: "/etc/internal-ca/ca.crt"
+            - name: SOURCE_ID
+              value: "edge-http-workload-client"
+            - name: SEND_INTERVAL_SECONDS
+              value: "5"
+            - name: REQUEST_TIMEOUT_SECONDS
+              value: "2"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8081
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8081
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          volumeMounts:
+            - name: internal-ca
+              mountPath: /etc/internal-ca
+              readOnly: true
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"
+      volumes:
+        - name: internal-ca
+          configMap:
+            name: internal-ca
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: http-workload-client
+  namespace: p0-app
+  labels:
+    app: http-workload-client
+    p0-component: workload-client
+spec:
+  type: ClusterIP
+  selector:
+    app: http-workload-client
+  ports:
+    - name: http
+      port: 8081
+      targetPort: 8081

@@ -1,0 +1,42 @@
+# P3 (15-12-2026, averías 53–57): potencia y coste de energía de cada workload de la aplicación.
+# La potencia es una ESTIMACIÓN DECLARADA, no una medida: vatios por núcleo usado + vatios por
+# núcleo reservado (coeficientes publicados por el servicio de tarifas; 12 W y 6 W). Kepler no
+# sirve en este entorno (~147 W en todos los nodos). Se aplica en management.
+#   · Uso de CPU: cAdvisor, ventana de 1 minuto.
+#   · Reserva: requests de CPU de los pods en Running (ni Pending, ni expulsados, ni terminados).
+#   · Workload: el nombre del pod sin los dos sufijos del Deployment.
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: p0-workload-energy
+  namespace: monitoring
+  labels:
+    release: p0-monitoring
+spec:
+  groups:
+    - name: workload-energy
+      interval: 15s
+      rules:
+        - record: workload:power_watts:estimated
+          expr: |
+            sum by (cluster, namespace, workload) (
+              label_replace(
+                  sum by (cluster, namespace, pod) (
+                    rate(container_cpu_usage_seconds_total{job="p0-remote-kubelet-cadvisor",namespace="p0-app",container!="",container!="POD"}[1m])
+                  ) * scalar(energy_model_watts_per_used_core)
+                or
+                  label_replace(
+                    sum by (cluster, namespace, pod) (
+                      kube_pod_container_resource_requests{job="p0-remote-kube-state-metrics",namespace="p0-app",resource="cpu"}
+                      and on (cluster, namespace, pod)
+                      (kube_pod_status_phase{job="p0-remote-kube-state-metrics",namespace="p0-app",phase="Running"} == 1)
+                    ) * scalar(energy_model_watts_per_reserved_core),
+                    "part", "reserved", "", ""
+                  ),
+                "workload", "$1", "pod", "(.+)-[a-z0-9]+-[a-z0-9]+"
+              )
+            )
+        - record: workload:energy_cost_eur_per_hour:estimated
+          expr: |
+            workload:power_watts:estimated / 1000
+              * on (cluster) group_left () energy_tariff_eur_per_kwh

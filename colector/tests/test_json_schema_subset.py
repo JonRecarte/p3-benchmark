@@ -17,7 +17,7 @@ def keywords(errors):
 
 class SupportedKeywordsTests(unittest.TestCase):
     def test_p3_schemas_only_use_supported_keywords(self):
-        for name in ("decision-request.schema.json", "decision-response.schema.json"):
+        for name in ("free-response.schema.json",):
             with self.subTest(schema=name):
                 schema = json.loads((ROOT / "contracts" / name).read_text(encoding="utf-8"))
                 js.assert_supported(schema)

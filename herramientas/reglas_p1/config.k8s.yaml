@@ -1,0 +1,148 @@
+version: p0-f7-config-v5-k8s
+# ============================================================================
+# CONFIG DE CONTENEDOR (F0 de la dockerización).
+# Este fichero se monta como /app/config.yaml en el pod (vía ConfigMap, F2).
+# Diferencias respecto al config.yaml local:
+#   - prometheus.url: DNS interna del cluster (no depende de la exposición externa).
+#   - kubernetes.*: kubectl EXPLÍCITO con kubeconfigs montados en /kube (sin aliases).
+#   - execution.command_shell: bash -c (no hace falta -i: ya no hay aliases).
+#   - execution.actuation_enabled: true. Ya NO esta en sombra: F4 lo activo. Quien
+#     gobierna si se actua de verdad es `auto.loop_enabled` (hoy false = modo visor).
+# ============================================================================
+controller:
+  name: p0-rule-based-controller-auto
+# Zona horaria del proceso para los timestamps (logs y UI). La imagen incluye tzdata.
+timezone: Europe/Madrid
+prometheus:
+  # DNS interna del cluster de management (requiere dnsPolicy: ClusterFirstWithHostNet
+  # en el Deployment). Así el pod no depende del Service externo p0-prometheus-external.
+  url: http://p0-monitoring-kube-prometh-prometheus.monitoring.svc.cluster.local:9090
+  timeout_seconds: 5
+  parallel_queries: 8
+  # Pre-check de alcanzabilidad (ver config.yaml local): mantiene la cadencia del
+  # bucle (~2s en vez de ~70s) cuando Prometheus está caído. 0 = desactivado.
+  precheck_timeout_seconds: 2
+execution:
+  # ACTUACION REAL habilitada (F4). El modo SOMBRA —evaluar y registrar sin ejecutar
+  # kubectl— se obtiene poniendo esto a false; no hay ningun flag `--shadow`.
+  # Ojo al leerlo: con `auto.loop_enabled: false` el bucle ni siquiera evalua, asi que
+  # hoy el controller no actua aunque este valor sea true.
+  actuation_enabled: true
+  # Sin -i: en el contenedor no hay aliases; los comandos ya son explícitos.
+  command_shell: ["bash", "-c"]
+  command_timeout_seconds: 60
+  # Nº de peticiones de la sonda directa por IP que gobierna el discriminador de E01.
+  # E01 declara "el camino directo esta limpio" solo si salen TODAS en 2xx (salida al
+  # primer fallo). Con 1 muestra, una app medio rota pasaba por camino roto y su
+  # BLOCK_RESTART impedia reiniciarla: 1.833 de 1.833 alertas E01 dijeron "camino limpio".
+  # 1 = comportamiento anterior al 2026-08-17 (para el A/B, sin tocar codigo).
+  direct_probe_samples: 5
+  # Plazo (s) de cada peticion de la sonda directa. DEBE coincidir con el timeout de
+  # cloudprober (timeout_msec: 800): si el controller es mas paciente que la sonda que mide
+  # la QoS, una app lenta le parece sana y E01 vuelve a bloquear reinicios. Medido el
+  # 2026-08-17: con 1,5s aqui y 0,8s alli, E01 disparo 14 veces ya con 5 muestras.
+  direct_probe_timeout_seconds: 0.8
+kubernetes:
+  default_namespace: p0-app
+  # kubeconfigs montados read-only en /kube (hostPath a ~/.kube/p0 de management).
+  cluster_commands:
+    edge: kubectl --kubeconfig /kube/edge.yaml
+    fog: kubectl --kubeconfig /kube/fog.yaml
+    cloud: kubectl --kubeconfig /kube/cloud.yaml
+  karmada_command: kubectl --kubeconfig /kube/karmada.yaml
+placement:
+  tiers: [edge, fog, cloud]
+  # ELEGIBILIDAD MINIMA del CANDIDATO ENERGETICO (H01). Sin estas claves el filtro de
+  # `derived_metrics` queda INERTE (por defecto 0 y 100), asi que los tres cambios van juntos.
+  # POR QUE (medido el 2026-08-24): la seleccion cogia el cluster de MENOR power_watts sin mirar si
+  # podia alojar el workload, y en este testbed eso es SIEMPRE `edge` (el de menor potencia el 100 %
+  # del tiempo, con ~400 MiB libres), que a continuacion falla la propia puerta de H01 (> 512 MiB).
+  # La regla elegia un candidato invalido y se autovetaba. Replican las puertas que la regla ya
+  # exige, para que la eleccion y la validacion no se contradigan. Solo afecta al candidato
+  # ENERGETICO: el `candidate_cluster` del next_tier lo fija `tiers` y lo valida D01.
+  candidate_min_memory_available_mb: 512
+  candidate_max_cpu_percent: 70
+
+stability:
+  actions_window_minutes: 30
+  cooldown_seconds: 300
+  rollback_stabilization_seconds: 30
+  rollback_observation_seconds: 600
+  restart_observation_seconds: 300
+  remediation_cooldown_seconds: 90
+clusters:
+  edge:
+    enabled: true
+    role: edge
+    prometheus_cluster_label: edge
+  fog:
+    enabled: true
+    role: fog
+    prometheus_cluster_label: fog
+  cloud:
+    enabled: true
+    role: cloud
+    prometheus_cluster_label: cloud
+  management:
+    enabled: false
+    role: management
+    prometheus_cluster_label: management
+    description: Disabled for cluster-template expansion. Kepler still scrapes management
+      through global metrics.
+workloads:
+  client:
+    enabled: true
+    name: http-workload-client
+    deployment: http-workload-client
+    namespace: p0-app
+    cloudprober_probe: http_workload_client_edge_health
+    cloudprober_direct_probe: http_workload_client_edge_service_ip_health
+    container_name: http-workload-client
+    health_port: 8081
+    health_path: /health
+    max_replicas: 3
+    cpu_limit_target: 500
+    memory_limit_target: 512
+    propagation_policy: http-workload-client-policy
+  target:
+    enabled: true
+    name: http-workload-target
+    deployment: http-workload-target
+    namespace: p0-app
+    cloudprober_probe: http_workload_target_fog_health
+    cloudprober_direct_probe: http_workload_target_fog_service_ip_health
+    container_name: http-workload-target
+    health_port: 8080
+    health_path: /health
+    max_replicas: 3
+    cpu_limit_target: 780  # target (matriz de escenarios)
+    # El target parte de 320m y C01 lo eleva a 780m. En S7 el detonante medido es la QoS (B01),
+    # no cpu_ratio>0,85: S7c--S7f sostienen la averia mediante el vehiculo adaptativo. S7e/S7f
+    # conservan este target y max_replicas=3, pero acotan solo la inyeccion a 2 `dd` por pod.
+    memory_limit_target: 160  # target: la escalera de RAM debe caber en fog con 3 replicas
+    propagation_policy: http-workload-target-policy
+auto:
+  # true = bucle + web · false = SOLO web (visor de logs/). Cambiar modo en k8s:
+  # editar este ConfigMap y `kubectl rollout restart deploy/p0-controller-auto`.
+  loop_enabled: false
+  interval_seconds: 10
+  viewer_port: 8090
+  # Liveness (/healthz): el pod se declara no-sano si el bucle está habilitado y
+  # el último ciclo es más viejo que esto (k8s lo reinicia). Margen amplio para
+  # ciclos legítimamente lentos (Prometheus degradado sin pre-check ~70s).
+  healthz_stale_seconds: 180
+files:
+  # Relativos a /app dentro del pod; /app/logs es un hostPath al logs/ del proyecto
+  # en management, así el estado stateless sobrevive a reinicios del pod y los
+  # ficheros se siguen viendo en la carpeta de siempre.
+  # ROTADOS POR DÍA (<dir>/YYYY-MM-DD.jsonl, como cycles/): un fichero único
+  # creció 278MB en 4 días y releerlo cada ciclo degradó el bucle de 3,5s a >14s.
+  actions_dir: logs/actions
+  alerts_dir: logs/alerts
+
+  # Estado PERSISTENTE de la histeresis de guards (A01-A04): una maquina de estados por
+  # (regla, cluster) en `guard_hysteresis.py`. Aqui solo vive la RUTA operativa; los
+  # umbrales, las muestras y las condiciones de recuperacion son LOGICA y estan en
+  # `rules.yaml`. Fail-closed: si este fichero no se puede leer o escribir, el ciclo
+  # aborta ANTES del ejecutor — sin estado garantizado no se actua.
+  guard_hysteresis_state_file: logs/state/guard_hysteresis.json

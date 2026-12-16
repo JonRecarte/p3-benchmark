@@ -1,0 +1,17 @@
+# P3 (07-12-2026): prioridad baja para los batch no críticos (averías 13 y 14, decisión del autor:
+# la usan las dos por igual). Se aplica DIRECTAMENTE en fog y en cloud (no por Karmada: el batch
+# también se crea en cada miembro), una sola vez, como parte del testbed:
+#   kubectl --kubeconfig ~/.kube/p0/fog.yaml apply -f manifests/priorityclass-batch.yaml
+#   kubectl --kubeconfig ~/.kube/p0/cloud.yaml apply -f manifests/priorityclass-batch.yaml
+# Los pods de la aplicación no tienen PriorityClass (prioridad 0) y no hay clase por defecto
+# (comprobado el 07-12-2026), así que un valor negativo los deja por debajo de todo. Sin
+# expropiación: un batch no crítico nunca echa a nadie para entrar.
+# Vuelta atrás: kubectl delete priorityclass low-priority-batch (en cada miembro).
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: low-priority-batch
+value: -100
+globalDefault: false
+preemptionPolicy: Never
+description: "Non-critical batch and maintenance jobs."
