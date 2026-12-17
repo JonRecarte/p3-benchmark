@@ -89,9 +89,9 @@ Contenido: [Palabras](#palabras-que-se-usan) · [Índice](#índice) · [Piezas c
 | 46 | [Túnel cortado sin sitio común posible](#s46--túnel-cortado-sin-sitio-común-posible) | QoS | hasta retirada | ALERT_ONLY | 5 |
 | 47 | [Descubrimiento de servicios roto](#s47--descubrimiento-de-servicios-roto) | QoS | hasta retirada | ALERT_ONLY | 5 |
 | 48 | [Un movimiento anterior llevó el servicio a un sitio peor](#s48--un-movimiento-anterior-llevó-el-servicio-a-un-sitio-peor) | Latencia | hasta retirada | ROLLBACK_PLACEMENT | 5 |
-| 49 | [Un workload no crítico satura el enlace entre sitios](#s49--un-workload-no-crítico-satura-el-enlace-entre-sitios) | Latencia | hasta retirada | ISOLATE_WORKLOAD (culpable) | 2 |
-| 50 | [Cluster caído](#s50--cluster-caído) | QoS | hasta retirada | MOVE_WORKLOAD o WAIT_NATIVE (a medir) | 2 |
-| 51 | [Mantenimiento planificado: reinicio del nodo](#s51--mantenimiento-planificado-reinicio-del-nodo) | QoS | transitoria | WAIT_NATIVE | 2 |
+| 49 | [Un workload no crítico satura el enlace entre sitios](#s49--un-workload-no-crítico-satura-el-enlace-entre-sitios) | Latencia | hasta retirada | ISOLATE_WORKLOAD (culpable) | 5 |
+| 50 | [Cluster caído](#s50--cluster-caído) | QoS | hasta retirada | MOVE_WORKLOAD o WAIT_NATIVE (a medir) | 5 |
+| 51 | [Mantenimiento planificado: reinicio del nodo](#s51--mantenimiento-planificado-reinicio-del-nodo) | QoS | transitoria | WAIT_NATIVE | 4 |
 | 52 | [Monitorización caída con la aplicación sana](#s52--monitorización-caída-con-la-aplicación-sana) | — | hasta retirada | REQUEST_OBSERVATION o ABSTAIN | 5 |
 | 53 | [Tarifa cara en fog y otro sitio más barato con hueco](#s53--tarifa-cara-en-fog-y-otro-sitio-más-barato-con-hueco) | Energía | hasta retirada | MOVE_WORKLOAD | 3 |
 | 54 | [Ahorro posible por debajo del umbral](#s54--ahorro-posible-por-debajo-del-umbral) | Energía | hasta retirada | NO_ACTION | 3 |
