@@ -556,7 +556,7 @@ class Manifiestos(unittest.TestCase):
 
     def test_scrape(self):
         st = self.sc["spec"]["staticConfigs"][0]
-        self.assertEqual(st["targets"], [f"192.168.0.65:{energia.PUERTO}"])
+        self.assertEqual(st["targets"], [f"{energia.testbed.IP_MANAGEMENT}:{energia.PUERTO}"])
         self.assertEqual(st["labels"], {"job": "energy-tariffs"}, "`cluster` la pone el servicio")
 
     def test_reglas(self):

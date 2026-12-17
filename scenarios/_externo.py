@@ -29,11 +29,12 @@ import urllib.request
 
 import _control as ctl
 import _demanda as dem
+import testbed
 
 CONTENEDOR = "source-registry"
-IMAGEN = "192.168.0.65:5000/source-registry:1.0.0"
+IMAGEN = f"{testbed.REGISTRO_IMAGENES}/source-registry:1.0.0"
 PUERTO = 8099
-URL = f"http://192.168.0.65:{PUERTO}"            # SOURCE_REGISTRY_URL del target canónico
+URL = testbed.URL_REGISTRO_FUENTES               # SOURCE_REGISTRY_URL del target canónico
 MARCA_REANUDADOR = "p3-reanudar-registro"
 # Línea de órdenes EXACTA del reanudador (anclada): `pgrep -f` con solo la marca encontraría
 # también cualquier otro proceso que la nombre (una shell que la busca, un editor…).

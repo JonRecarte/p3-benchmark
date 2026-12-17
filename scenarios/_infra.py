@@ -57,10 +57,11 @@ from pathlib import Path
 import _control as ctl
 import _demanda as dem
 import _nodo as nodo
+import testbed
 
 NODO = dem.CLUSTER                                  # fog
 NAMESPACE = dem.NAMESPACE
-IP_MANAGEMENT = "192.168.0.65"
+IP_MANAGEMENT = testbed.IP_MANAGEMENT
 PUERTO_SSH = 22
 PUERTO_API = 6443
 DIR_NET = "/sys/class/net"

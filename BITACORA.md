@@ -411,6 +411,7 @@ Qué añadió cada base: **0.2.x**, almacén de eventos y mandos · **0.2.3**, o
 | 10-12 | La pasarela no anotaba los saludos TLS cortados por el cliente | Los distingue de una prueba de puerto |
 | 11-12 | `kill -- -PID` no vale en `dash` y dejaba procesos huérfanos | `kill -TERM -PID` |
 | 15-12 | El dead-man hacía un solo intento; `quitar()` lo mataba antes de tiempo; un `iptables` ilegible contaba como «sin corte» | Insiste cada 5 s, muere el último, y lo ilegible es un error |
+| 17-12 | La IP de management estaba escrita en 11 ficheros | Está en `testbed.py`. Los 5 que no pueden importarla (y `CLAUDE.md`) los cambia su orden `--ip`, y una prueba vigila que coincidan |
 | 15-12 | El portón exigía 1 réplica y s56 arranca con 3 | La avería declara `replicas_preparadas` |
 
 ## Dónde están los registros
@@ -419,7 +420,7 @@ Todo en management; nada de esto está en Git.
 
 | Carpeta | Qué |
 |---|---|
-| `campaigns/` | Los runs (solo en este disco) |
+| `campaigns/` | Los runs (copia del 17-12-2026 en el servidor nuevo) |
 | `~/.cache/p3/pruebas/` | Registros de las pruebas: `m1-20261210`, `r12-r18-20261209`, `r19-r22-20261209`, `r23-r24-20261210`, `r24b-20261210`, `r25-r30-20261210`, `r31-r33-20261210`, `r34-r40-20261211`, `energia-20261215`, `porton-20261215` y `codex-20261215T…`. Las cadenas que las lanzaron: `r34_r40.py`, `r41_r45.py`, `r46.py`, `r47.py` |
 | `~/.cache/p3/pendiente-canonico-030/`, `pendiente-tls-33/` | Cambios aplicados, con su vuelta atrás |
 | `~/.cache/p3/contexto_sistema.*.md` | Prompts anteriores |

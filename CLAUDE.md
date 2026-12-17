@@ -109,7 +109,7 @@ accesos) está en [../INFRAESTRUCTURA.md](../INFRAESTRUCTURA.md).
 - **El target se cambia siempre por Karmada.** `_despliegue.restaurar()` lo devuelve al estado canónico y
   `asegurar_historial()` deja la 0.4.0 como versión anterior (la necesita la avería 17).
 - **Si cambia la IP de management**, se rompen las imágenes, las direcciones de Prometheus y el corte de red de la 50.
-  Lista de sitios: [../MIGRACION.md](../MIGRACION.md).
+  En el código se cambia de una vez con [testbed.py](testbed.py). El resto de sitios: [../MIGRACION.md](../MIGRACION.md).
 
 ## 5. El código
 
@@ -122,6 +122,7 @@ accesos) está en [../INFRAESTRUCTURA.md](../INFRAESTRUCTURA.md).
 | | `almacen.py` | Carpetas, ficheros, `resumen.csv` y diario |
 | | `grabador_xk.py` | Graba X_k cada 10 s |
 | | `eventos.py` | Borra los eventos de `p0-app` antes de cada guardia |
+| [testbed.py](testbed.py) | | **El único sitio con la dirección de management.** Para cambiarla: `/usr/bin/python3 testbed.py --ip NUEVA`; sin opciones, comprueba que todo coincide |
 | [scenarios/](scenarios/) | `sN_*.py` (54) | Un módulo por avería |
 | | `_*.py` (13) y `vaciar_swap.py` | Piezas comunes: ver [AVERIAS.md](AVERIAS.md#piezas-comunes) |
 | [herramientas/](herramientas/) | `prompts/contexto_sistema.md` | El prompt: papel, arquitectura, objetivos y límites. Igual para todas |
@@ -135,8 +136,8 @@ accesos) está en [../INFRAESTRUCTURA.md](../INFRAESTRUCTURA.md).
 | [manifests/](manifests/) | | Lo desplegado en el testbed (§4) |
 | [workloads/](workloads/) | | Código y README de cada imagen, también las defectuosas |
 
-**Pruebas** (no tocan el testbed; **nunca con una campaña en marcha**). Últimos recuentos: escenarios 520, motor 106,
-herramientas 57 y colector 32.
+**Pruebas** (no tocan el testbed; **nunca con una campaña en marcha**). Últimos recuentos: escenarios 521, motor 112,
+herramientas 57 y colector 32. Con la máquina muy cargada, alguna de escenarios puede fallar por tiempo: se repite.
 
 ```bash
 cd scenarios/tests && /usr/bin/python3 -m unittest discover -s .    # igual en motor, herramientas y colector
@@ -371,7 +372,8 @@ Significa que una avería **puede seguir puesta**. No arranca ninguna campaña h
 
 ### Qué hay en la carpeta de un run
 
-`campaigns/` **no está en Git y existe solo en este disco**. Cada run ocupa ~10 MB.
+`campaigns/` **no está en Git**. Está en este disco y, desde el 17-12-2026, hay una copia en el servidor nuevo. Cada run
+ocupa ~10 MB.
 
 ```text
 campaigns/s2/

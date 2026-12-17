@@ -80,7 +80,9 @@ import time
 import urllib.parse
 import urllib.request
 
-PROMETHEUS_URL = os.environ.get("P3_PROMETHEUS_URL", "http://192.168.0.65:9090")
+import testbed
+
+PROMETHEUS_URL = os.environ.get("P3_PROMETHEUS_URL", testbed.URL_PROMETHEUS)
 
 # --- umbrales de P0 (salud_nodo.py), sin cambios salvo el swap usado
 UMBRAL_CPU_PCT = 45
@@ -114,7 +116,7 @@ EMPLAZAMIENTO = {                       # deployment -> (cluster, réplicas prev
 # Sondas que el portón exige además de la del escenario (10-12-2026; ver el docstring)
 SONDAS_PORTON = ("tls_gateway_fog_health",)
 # Registro de fuentes externo (averías 40–42; ver el docstring)
-REGISTRO_URL = os.environ.get("P3_REGISTRO_FUENTES_URL", "http://192.168.0.65:8099") + "/health"
+REGISTRO_URL = os.environ.get("P3_REGISTRO_FUENTES_URL", testbed.URL_REGISTRO_FUENTES) + "/health"
 REGISTRO_TIMEOUT_S = 3.0
 
 # --- los 4 clusters arriba (04-12-2026; ver el docstring)

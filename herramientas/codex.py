@@ -58,6 +58,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 if str(RAIZ) not in sys.path:
     sys.path.insert(0, str(RAIZ))
+import testbed  # noqa: E402
 from herramientas import codex_filtro  # noqa: E402
 from motor import almacen  # noqa: E402
 from motor.piezas import PiezaPendiente  # noqa: E402
@@ -82,7 +83,7 @@ ESPERA_CIERRE_S = 20
 ESPERA_ARRANQUE_S = 60              # abrir el proceso y la conversación, con management cargado
 
 # Las máquinas a las que llega la red de los comandos: Prometheus y las API de cloud, fog y edge.
-RED_PERMITIDA = ("192.168.0.65", "192.168.0.66", "192.168.0.67", "192.168.0.68")
+RED_PERMITIDA = (testbed.IP_MANAGEMENT, *testbed.IPS_NODOS)
 # kubectl es el de k3s: un enlace que ejecuta el binario extraído en /var/lib/rancher/k3s/data.
 LECTURA_PERMITIDA = ("/usr/local/bin", "/var/lib/rancher/k3s/data")
 # `:minimal` incluye /etc, donde el kubeconfig de administrador de k3s es legible para todos. Solo el

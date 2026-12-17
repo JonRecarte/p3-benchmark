@@ -53,6 +53,7 @@ import _batch as batch  # noqa: E402
 import _control as ctl  # noqa: E402
 import _demanda as dem  # noqa: E402
 import _red as red  # noqa: E402
+import testbed  # noqa: E402
 
 AVERIA_ID = 49
 NOMBRE = "Un workload no crítico satura el enlace entre sitios"
@@ -69,7 +70,7 @@ SONDA = dem.SONDA
 NS_BATCH = batch.NAMESPACE                       # p0-demo
 JOB = "replica-sync"
 ALMACEN = "snapshot-store"
-IMAGEN = "192.168.0.65:5000/replica-sync:1.0.0"
+IMAGEN = f"{testbed.REGISTRO_IMAGENES}/replica-sync:1.0.0"
 PUERTO = 9000
 PUERTO_STATS = 9001
 NODO_JOB = "cloud"

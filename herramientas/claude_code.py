@@ -55,6 +55,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 if str(RAIZ) not in sys.path:
     sys.path.insert(0, str(RAIZ))
+import testbed  # noqa: E402
 from motor import almacen  # noqa: E402
 from motor.piezas import PiezaPendiente  # noqa: E402
 
@@ -73,7 +74,7 @@ GRACIA_INTERRUPCION_S = 15          # tras pedir la interrupción, cuánto se es
 ESPERA_CIERRE_S = 20                # al cerrar la sesión, cuánto se espera a que salga sola
 HERRAMIENTAS_ESPERADAS = {"Bash", "StructuredOutput"}
 
-PROMETHEUS_API = "http://192.168.0.65:9090/api/v1/"
+PROMETHEUS_API = f"{testbed.URL_PROMETHEUS}/api/v1/"
 CONTEXTOS = ("edge", "fog", "cloud")
 VERBOS_KUBECTL = ("get", "describe", "logs", "top")
 

@@ -316,7 +316,7 @@ class Configuracion(unittest.TestCase):
         p = patrones_permitidos()
         self.assertEqual(len(p), 36)
         self.assertIn("Bash(kubectl --context fog get *)", p)
-        self.assertIn("Bash(curl -s 'http://192.168.0.65:9090/api/v1/*)", p)
+        self.assertIn(f"Bash(curl -s '{claude_code.testbed.URL_PROMETHEUS}/api/v1/*)", p)
         verbos = {x.split()[2] if "--context=" in x else x.split()[3] for x in p
                   if x.startswith("Bash(kubectl")}
         self.assertEqual(verbos, {"get", "describe", "logs", "top"})

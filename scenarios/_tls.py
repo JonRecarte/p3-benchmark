@@ -43,6 +43,7 @@ from pathlib import Path
 
 import _demanda as dem
 import _despliegue as desp
+import testbed
 
 KUBE_KARMADA = desp.KUBE_KARMADA
 KUBE_FOG = desp.KUBE_FOG
@@ -53,7 +54,7 @@ SERVICIO = "tls-gateway"
 PUERTO_TLS = 8443
 NOMBRE_SERVICIO = f"{SERVICIO}.{NAMESPACE}.svc.clusterset.local"
 
-_REPO = "192.168.0.65:5000/tls-gateway"
+_REPO = f"{testbed.REGISTRO_IMAGENES}/tls-gateway"
 IMAGEN_SANA = f"{_REPO}:1.2.0"           # canónica desde el 10-12-2026 (antes 1.0.0)
 IMAGEN_NUEVA = f"{_REPO}:1.3.0"          # avería 33: la release que trae el certificado nuevo (antes 1.1.0)
 VOLUMEN_CERT = "tls"

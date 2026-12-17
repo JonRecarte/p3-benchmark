@@ -36,9 +36,10 @@ from pathlib import Path
 
 import _demanda as dem
 import _externo as ext
+import testbed
 
 CONTENEDOR = "energy-tariffs"
-IMAGEN = "192.168.0.65:5000/energy-tariffs:1.0.0"
+IMAGEN = f"{testbed.REGISTRO_IMAGENES}/energy-tariffs:1.0.0"
 PUERTO = 8098
 URL = f"http://127.0.0.1:{PUERTO}"               # el mando solo contesta en el propio host
 NORMALES = {"edge": 0.16, "fog": 0.15, "cloud": 0.14}        # EUR/kWh

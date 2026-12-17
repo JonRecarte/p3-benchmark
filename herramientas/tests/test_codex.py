@@ -287,7 +287,7 @@ class Configuracion(unittest.TestCase):
         self.assertEqual({k for k, v in ficheros.items() if v == "deny"}, {"/etc/rancher/k3s/k3s.yaml"})
         self.assertFalse(any(str(RAIZ) in k or "codex-home" in k for k in ficheros))
         red = c["permissions"]["lectura"]["network"]
-        self.assertEqual(set(red["domains"]), {f"192.168.0.{n}" for n in (65, 66, 67, 68)})
+        self.assertEqual(set(red["domains"]), {codex.testbed.IP_MANAGEMENT, *codex.testbed.IPS_NODOS})
         self.assertTrue(c["features"]["network_proxy"])
         self.assertEqual(c["shell_environment_policy"]["inherit"], "none")
 
@@ -312,7 +312,7 @@ class Configuracion(unittest.TestCase):
 
 
 class Filtro(unittest.TestCase):
-    P = "http://192.168.0.65:9090/api/v1/query"
+    P = f"{codex.testbed.URL_PROMETHEUS}/api/v1/query"
 
     def test_permitidos(self):
         for c in ("kubectl --context fog get pods -A -o wide",

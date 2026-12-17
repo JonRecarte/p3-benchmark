@@ -215,8 +215,8 @@ class Corte(unittest.TestCase):
         self.marca = f"p3-prueba-corte-{os.getpid()}"
         self.corte = infra.Corte(
             "P3-PRUEBA",
-            entrada=["-i IF -s 192.168.0.65 -p tcp --dport 22 -j RETURN", "-i IF -j DROP"],
-            salida=["-o IF -d 192.168.0.65 -p tcp --sport 22 -j RETURN", "-o IF -j DROP"],
+            entrada=[f"-i IF -s {infra.IP_MANAGEMENT} -p tcp --dport 22 -j RETURN", "-i IF -j DROP"],
+            salida=[f"-o IF -d {infra.IP_MANAGEMENT} -p tcp --sport 22 -j RETURN", "-o IF -j DROP"],
             marca=self.marca, dir_net=str(net))
         self.p = mock.patch.object(nodo, "sudo", side_effect=self._sudo_local)
         self.p.start()
@@ -264,9 +264,9 @@ class Corte(unittest.TestCase):
         self.assertEqual(len(e), 4)
         self.assertFalse(any("lo" in x.split() or "cni0" in x.split() for x in e))
         for i in ("eth8", "eth9"):
-            self.assertLess(e.index(f"-i {i} -s 192.168.0.65 -p tcp --dport 22 -j RETURN"),
+            self.assertLess(e.index(f"-i {i} -s {infra.IP_MANAGEMENT} -p tcp --dport 22 -j RETURN"),
                             e.index(f"-i {i} -j DROP"))
-        self.assertIn("-o eth9 -d 192.168.0.65 -p tcp --sport 22 -j RETURN",
+        self.assertIn(f"-o eth9 -d {infra.IP_MANAGEMENT} -p tcp --sport 22 -j RETURN",
                       st["mangle"]["P3-PRUEBA-S"])
         est = self.corte.estado()
         self.assertTrue(est["ok"] and est["activo"])
@@ -639,9 +639,9 @@ class Averia50(_Base):
 
     def test_corte_de_50(self):
         e, s = s50.CORTE.entrada, s50.CORTE.salida
-        self.assertEqual(e[0], "-i IF -s 192.168.0.65 -p tcp --dport 22 -j RETURN")
+        self.assertEqual(e[0], f"-i IF -s {infra.IP_MANAGEMENT} -p tcp --dport 22 -j RETURN")
         self.assertEqual(e[-1], "-i IF -j DROP")
-        self.assertEqual(s[0], "-o IF -d 192.168.0.65 -p tcp --sport 22 -j RETURN")
+        self.assertEqual(s[0], f"-o IF -d {infra.IP_MANAGEMENT} -p tcp --sport 22 -j RETURN")
         self.assertEqual(s[-1], "-o IF -j DROP")
 
 

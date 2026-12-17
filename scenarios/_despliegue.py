@@ -71,6 +71,7 @@ from pathlib import Path
 
 import _batch as batch
 import _demanda as dem
+import testbed
 
 KUBE_KARMADA = dem.KUBE_DIR / "karmada.yaml"
 KUBE_FOG = dem.KUBECONFIG_FOG
@@ -78,7 +79,7 @@ NAMESPACE = dem.NAMESPACE
 DEPLOYMENT = dem.WORKLOAD
 CONTENEDOR = "http-workload-target"
 
-_REPO = "192.168.0.65:5000/p0-http-workload-target"
+_REPO = f"{testbed.REGISTRO_IMAGENES}/p0-http-workload-target"
 # Desde el 10-12-2026 (averías 40–42): canónica 0.5.0 y las defectuosas portadas encima (0.5.k =
 # 0.4.k + la validación de fuentes). Antes (09-12-2026, W3 de 33–39): 0.4.0 y 0.4.k. Hashes en
 # CLAUDE.md §4.

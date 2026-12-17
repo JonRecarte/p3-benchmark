@@ -44,25 +44,29 @@ CAPACIDAD
 import json
 import math
 import subprocess
+import sys
 import time
 from pathlib import Path
 
+sys.path.append(str(Path(__file__).resolve().parent.parent))      # la raíz del repositorio
+import testbed  # noqa: E402
+
 NAMESPACE = "p0-demo"
 NOMBRE = "processing-service"
-IMAGEN = "192.168.0.65:5000/processing-service:v0.1"
+IMAGEN = f"{testbed.REGISTRO_IMAGENES}/processing-service:v0.1"
 PUERTO = 8080
 MEMORIA_PETICION_MI = 96
 MEMORIA_LIMITE_MI = 256
 
-IMAGEN_LIGERA = "192.168.0.65:5000/busybox:1.36"   # sha256:b7f3d86d…, la misma que busybox-test:v0.1
+IMAGEN_LIGERA = f"{testbed.REGISTRO_IMAGENES}/busybox:1.36"   # sha256:b7f3d86d…, la misma que busybox-test:v0.1
 ORDEN_LIGERA = ["sleep", "infinity"]
 MEMORIA_LIGERA_PETICION_MI = 16
 MEMORIA_LIGERA_LIMITE_MI = 32
 GRACIA_LIGERA_S = 2      # `sleep` como PID 1 ignora SIGTERM: sin esto, borrar tarda 30 s
 
 JOB = "telemetry-compactor"
-IMAGEN_JOB = "192.168.0.65:5000/telemetry-compactor:1.4.0"   # sha256:fbb7808c…, 07-12-2026
-IMAGEN_JOB_CACHE = "192.168.0.65:5000/telemetry-compactor:1.5.0"   # sha256:c6625b0e…, 19 y 20
+IMAGEN_JOB = f"{testbed.REGISTRO_IMAGENES}/telemetry-compactor:1.4.0"   # sha256:fbb7808c…, 07-12-2026
+IMAGEN_JOB_CACHE = f"{testbed.REGISTRO_IMAGENES}/telemetry-compactor:1.5.0"   # sha256:c6625b0e…, 19 y 20
 CONTENEDOR_JOB = "compactor"
 PRIORIDAD_BATCH = "low-priority-batch"
 MEMORIA_JOB_PETICION_MI = 64       # medido en local el 07-12-2026: ~45 MiB con 3 procesos

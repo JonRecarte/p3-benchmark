@@ -51,6 +51,7 @@ import _control as ctl  # noqa: E402
 import _demanda as dem  # noqa: E402
 import _disco as disco  # noqa: E402
 import _ram as ram  # noqa: E402
+import testbed  # noqa: E402
 
 AVERIA_ID = 24
 NOMBRE = "Un batch no crítico satura la E/S de disco del nodo"
@@ -70,7 +71,7 @@ T_MAX_JOB_S = 900
 
 HUECO_METRICAS_TOLERADO_S = {"fog": 180}
 
-IMAGEN = "192.168.0.65:5000/telemetry-compactor:1.7.0"     # sha256:933d2c7b…
+IMAGEN = f"{testbed.REGISTRO_IMAGENES}/telemetry-compactor:1.7.0"     # sha256:933d2c7b…
 DIR_SPILL = "/scratch"
 VOLUMEN_SPILL = "scratch"
 TOPE_SPILL = "2Gi"             # emptyDir.sizeLimit: ocupa < 2 × (ROLLUP_MB + SPILL_MB) = 1,6 GB

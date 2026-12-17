@@ -209,7 +209,7 @@ class Externo(unittest.TestCase):
             ext.programar_reanudacion("5; rm -rf /")
 
     def test_url_del_registro_coincide(self):
-        self.assertEqual(ext.URL, f"http://192.168.0.65:{ext.PUERTO}")
+        self.assertEqual(ext.URL, f"http://{ext.testbed.IP_MANAGEMENT}:{ext.PUERTO}")
         self.assertEqual(salud_mod.REGISTRO_URL, ext.URL + "/health")
 
 

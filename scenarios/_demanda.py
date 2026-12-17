@@ -51,6 +51,9 @@ from pathlib import Path
 
 import requests
 
+sys.path.append(str(Path(__file__).resolve().parent.parent))      # la raíz del repositorio
+import testbed  # noqa: E402
+
 # ============================================================
 # El target (común a las averías de demanda)
 # ============================================================
@@ -67,7 +70,7 @@ NOMBRE_CLUSTERSET = f"{SERVICE}.{NAMESPACE}.svc.clusterset.local"
 KUBE_DIR = Path.home() / ".kube" / "p0"
 KUBECONFIG_FOG = KUBE_DIR / "fog.yaml"
 KUBECONFIG_MANAGEMENT = KUBE_DIR / "management.yaml"
-PROMETHEUS_URL = os.environ.get("P3_PROMETHEUS_URL", "http://192.168.0.65:9090")
+PROMETHEUS_URL = os.environ.get("P3_PROMETHEUS_URL", testbed.URL_PROMETHEUS)
 
 # DNS de Lighthouse en management (Service del operador de Submariner)
 LIGHTHOUSE_NS = "submariner-operator"
